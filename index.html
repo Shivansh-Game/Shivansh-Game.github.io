@@ -7,7 +7,7 @@
   <meta name="description" content="Research portfolio of Shivansh Sharma — B.Tech CSE (AI & ML) Class of 2029, LLM efficiency researcher and GPU systems builder." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shivansh Sharma — LLM Efficiency, Systems &amp; Mechanistic Interpretability" />
-  <meta property="og:description" content="Three solo-authored papers across static layer pruning (125 runs up to 3.05T tokens), OOD shortcut diagnostics, dynamic 8-layer block skipping (M-BLT), and fused OpenAI Triton kernels." />
+  <meta property="og:description" content="Three solo-authored papers across static layer pruning (48 checkpoints, 1,920 evaluations up to 11T tokens), OOD shortcut diagnostics, dynamic 8-layer block skipping (M-BLT), and fused OpenAI Triton kernels." />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Shivansh Sharma — LLM Efficiency &amp; GPU Systems Research" />
@@ -621,7 +621,7 @@
 
     <!-- Mobile Liquid Glass Pop-Up Overlay Drawer (Zero Layout Shift) -->
     <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden lg:hidden absolute inset-x-3 sm:inset-x-6 top-full mt-2 max-w-7xl mx-auto liquid-popup rounded-2xl p-3 space-y-1 z-50">
-      <a href="#monograph-01" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl font-sans text-xs font-medium text-slate-200 hover:bg-white/10">01 • Static Layer Pruning (125 Runs)</a>
+      <a href="#monograph-01" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl font-sans text-xs font-medium text-slate-200 hover:bg-white/10">01 • Static Layer Pruning (48 Ckpts • 11T)</a>
       <a href="#monograph-02" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl font-sans text-xs font-medium text-slate-200 hover:bg-white/10">02 • Transformer Shortcuts &amp; Causal Patching</a>
       <a href="#monograph-03" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl font-sans text-xs font-medium text-slate-200 hover:bg-white/10">03 • M-BLT: 8-Layer Skipping &amp; Ragged KV</a>
       <a href="#systems-kernels" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl font-sans text-xs font-medium text-slate-200 hover:bg-white/10">04 • Triton GPU Kernels &amp; Open Source</a>
@@ -640,7 +640,7 @@
           </h1>
 
           <p class="text-base sm:text-[17px] leading-relaxed text-slate-300 max-w-2xl">
-            I'm <strong class="text-white font-semibold">Shivansh Sharma</strong>, an AI/ML researcher and systems engineer focused on consumer-GPU LLM inference, custom GPU kernels, and mechanistic interpretability. Across <strong class="text-white font-semibold">three solo-authored papers</strong>, I evaluated <span class="font-mono text-sky-300 text-sm">125 pruning runs</span> up to <span class="font-mono text-amber-300 text-sm">3.05T tokens</span>, diagnosed OOD shortcut circuits via causal activation patching, and built dynamic block-skipping inference and fused <span class="font-mono text-emerald-300 text-sm">OpenAI Triton</span> kernels.
+            I'm <strong class="text-white font-semibold">Shivansh Sharma</strong>, an AI/ML researcher and systems engineer focused on consumer-GPU LLM inference, custom GPU kernels, and mechanistic interpretability. Across <strong class="text-white font-semibold">three solo-authored papers</strong>, I evaluated <span class="font-mono text-sky-300 text-sm">48 checkpoints (1,920 runs)</span> up to <span class="font-mono text-amber-300 text-sm">11T tokens</span>, diagnosed OOD shortcut circuits via causal activation patching, and built dynamic block-skipping inference and fused <span class="font-mono text-emerald-300 text-sm">OpenAI Triton</span> kernels.
           </p>
 
           <!-- Links Row + One-Click Copy Email (All Original Links Intact) -->
@@ -726,10 +726,10 @@
             <span class="font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/25">Preprint</span>
             <span class="font-mono text-[10px] text-slate-400 group-hover:text-white transition-colors">01 ↓</span>
           </div>
-          <div class="mt-3 font-serif text-[clamp(1.5rem,2.4vw,2rem)] font-semibold text-amber-300 tabular-nums leading-none">125</div>
+          <div class="mt-3 font-serif text-[clamp(1.5rem,2.4vw,2rem)] font-semibold text-amber-300 tabular-nums leading-none">1,920</div>
           <div class="mt-2">
             <div class="font-sans text-xs font-semibold text-white">Pruning Evaluations</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Pythia &amp; OLMo-1B (up to 3.05T)</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">8 models • 48 ckpts (up to 11T)</div>
           </div>
         </a>
         <a href="#monograph-02" class="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex flex-col justify-between group">
@@ -775,7 +775,7 @@
             <span class="px-1.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10 text-[9px]">Preprint</span>
           </div>
           <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            <strong class="text-white">Static Layer Pruning:</strong> Shows how pre-training token density (<code class="font-mono text-[11px]">α = D/20N</code>) depletes redundant layers and triggers coupled mismatch.
+            <strong class="text-white">Static Layer Pruning:</strong> Disentangles LR cooldown from token density (<code class="font-mono text-[11px]">α = D/20N<sub>non-emb</sub></code>), showing annealing—not token count alone—drives late-stage fragility.
           </p>
         </a>
         <a href="#monograph-02" class="liquid-subpanel rounded-2xl p-4 block group hover:border-white/25 transition-colors">
@@ -800,20 +800,20 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAPER 01: STATIC LAYER PRUNING & TOKEN DENSITY                      -->
+    <!-- PAPER 01: DISENTANGLING TOKEN DENSITY & LR DECAY IN LAYER PRUNING   -->
     <!-- =================================================================== -->
     <section id="monograph-01" class="scroll-mt-24 space-y-7">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-3.5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30">Paper 01 • Preprint (Oct 2026)</span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30">Paper 01 • Revised Preprint (2026)</span>
             <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">Sole Author</span>
           </div>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-[1.12] tracking-tight">
-            When Can You Safely Delete Layers from an LLM?
+            Does Overtraining—or LR Cooldown—Break Static Layer Pruning?
           </h2>
           <p class="font-mono text-xs text-slate-400 leading-relaxed">
-            <em>Applicability of Static Layer Pruning in LLMs Relating to Training Tokens Per Parameter</em>
+            <em>Disentangling Token Density and Learning-Rate Decay in Static Layer Pruning</em>
           </p>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" data-open-modal="paper1" class="open-spec-modal inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-btn font-sans font-medium text-xs text-amber-200 hover:text-white">
@@ -829,18 +829,18 @@
 
         <div class="lg:col-span-7 space-y-4">
           <div class="liquid-glass rounded-2xl p-6 border-l-2 border-l-amber-400/80 space-y-2">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Why It Matters &amp; Core Finding</div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Why It Matters &amp; Core Thesis</div>
             <p class="text-sm sm:text-[15px] text-white font-medium leading-snug">
-              Explains why zero-shot layer pruning breaks on heavily overtrained LLMs—and gives teams a fast pre-pruning diagnostic check before deploying pruned models.
+              Late-stage static layer pruning fragility tracks learning-rate cooldown—not token count alone—and much of the apparent collapse under cosine heuristics is attention-sink metric failure.
             </p>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Evaluating <strong class="text-white">125 pruning runs</strong> across Pythia (410M–6.9B, 80 runs) and OLMo-1B (up to <strong class="text-amber-300">3.05T tokens</strong>, 45 runs), relative perplexity degradation (<code class="font-mono text-xs text-amber-200">ΔPPL%</code>) scales tightly with Chinchilla token density <code class="font-mono text-xs text-amber-200">α = D/(20N)</code>—across the Pythia suite, <strong class="text-white">Spearman's ρ = 0.966 (<em>p</em>-val &lt; 10⁻⁸, n = 16)</strong> at pruning ratio <code class="font-mono text-xs text-slate-200">p = 0.125</code> and mixed-effects <code class="font-mono text-xs text-slate-200">β_α = 0.569 (p-val &lt; 0.001, N = 64)</code>. Iso-density controls confirm token density—not optimizer step count or cosine LR decay—exhausts low-influence layers (<code class="font-mono text-xs text-slate-200">ρ₀.₁₅ → 0</code>).
+              Across <strong class="text-white">48 checkpoints from 8 models</strong> (Pythia 410M–6.9B + 1-epoch control, OLMo-1B/7B, and SmolLM2-1.7B up to <strong class="text-amber-300">11T tokens / 341.5× Chinchilla-optimal</strong>, where <code class="font-mono text-xs text-amber-200">α = D/(20N<sub>non-emb</sub>)</code> and <code class="font-mono text-xs text-slate-200">1×</code> is compute-optimal), <strong class="text-white">5 pruning methods</strong>, and <strong class="text-white">2 corpora</strong> (<strong class="text-white">1,920 non-zero evaluations</strong>), loss-based pruning sensitivity (<code class="font-mono text-xs text-amber-200">SLEB</code>) stays flat across a <strong class="text-white">38× constant-LR token span (0.26T → 9.96T)</strong> on SmolLM2-1.7B (<code class="font-mono text-xs text-slate-200">β<sub>log α</sub> = +0.0177, p = 0.619</code>) before spiking during Stage 4 cooldown (<code class="font-mono text-xs text-rose-300">+309.6% → +1,024.4%</code> at <code class="font-mono text-xs text-slate-200">p = 0.375</code>). Matched OLMo-1B/7B runs align by <code class="font-mono text-xs text-amber-200">LR/LR<sub>max</sub></code> despite a ~7× gap in Chinchilla token density (<code class="font-mono text-xs text-slate-200">142× vs. 21×</code>; <code class="font-mono text-xs text-slate-200">β<sub>LR</sub> = −0.3464, p &lt; 10⁻⁶; β<sub>log α</sub> = +0.0004, p = 0.983</code>). Consequently, unhealed static pruning yields U-shaped perplexity in <strong class="text-white">93.9%</strong> of trajectories and <strong class="text-rose-300">0/110</strong> iso-parameter wins over smaller dense models, while SLEB cuts terminal One-Shot Cosine BI perplexity by <strong class="text-emerald-300">3.3×–984.2×</strong> at <code class="font-mono text-xs text-slate-200">p = 0.50</code>.
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-emerald-300">125 Runs (Pythia 410M–6.9B &amp; OLMo-1B)</span>
-            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-amber-300">Spearman ρ = 0.966 (p-val = 1.38×10⁻⁹)</span>
-            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-rose-300">Pythia-2.8B Coupled Mismatch</span>
+            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-emerald-300">48 Ckpts • 8 Models • 1,920 Evals (up to 11T)</span>
+            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-amber-300">OLMo β<sub>LR</sub> = −0.346 (p &lt; 10⁻⁶) vs. β<sub>log α</sub> = +0.0004</span>
+            <span class="font-mono text-[11px] px-3 py-1.5 rounded-xl liquid-subpanel text-rose-300">SLEB Cuts BI 3.3×–984.2× • 0/110 Pareto Wins</span>
           </div>
         </div>
       </div>
@@ -849,47 +849,39 @@
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Paper 1 Figures">
             <button type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="p1-panel-fig1" id="p1-tab-fig1" data-p1-tab="fig1" class="p1-tab-btn px-3.5 py-2 rounded-xl text-xs font-sans font-semibold glass-btn-active">
-              Fig 1 • Pythia Suite &amp; 2.8B Spike
+              Fig 1 • LR Cooldown: SmolLM2 &amp; OLMo
             </button>
             <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="p1-panel-fig2" id="p1-tab-fig2" data-p1-tab="fig2" class="p1-tab-btn px-3.5 py-2 rounded-xl text-xs font-sans font-medium glass-btn">
-              Fig 2 • OLMo-1B (1× to 128× / 3.05T)
+              Fig 2 • Metric Failure &amp; Outlier Masking
             </button>
-            <button type="button" role="tab" tabindex="-1" aria-controls="p1-panel-fig3" id="p1-tab-fig3" data-p1-tab="fig3" class="p1-tab-btn px-3.5 py-2 rounded-xl text-xs font-sans font-medium glass-btn">
-              Fig 3 • Strata Migration &amp; Redundancy (ρ)
+            <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="p1-panel-fig3" id="p1-tab-fig3" data-p1-tab="fig3" class="p1-tab-btn px-3.5 py-2 rounded-xl text-xs font-sans font-medium glass-btn">
+              Fig 3 • U-Shaped PPL &amp; Layer-30 Shock
             </button>
           </div>
           <div class="font-mono text-[11px] text-slate-400">
-            Metric: <span class="text-slate-200 font-medium">Relative Perplexity Degradation ΔPPL(%) on The Pile</span>
+            Metric: <span class="text-slate-200 font-medium">Pile-Val &amp; FineWeb-Edu (ρ = 0.996 across 1,920 evals)</span>
           </div>
         </div>
 
-        <!-- TAB 1: Pythia Perplexity Degradation -->
+        <!-- TAB 1: LR Cooldown Drives Late-Stage Fragility (SmolLM2 WSD & OLMo-1B/7B Alignment) -->
         <div id="p1-panel-fig1" role="tabpanel" aria-labelledby="p1-tab-fig1" class="p1-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5 space-y-4">
             <div class="p-4 rounded-2xl liquid-subpanel space-y-3">
-              <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Select Model Scale</div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Select Disentanglement Experiment</div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" aria-pressed="true" data-pythia-model="410M" class="pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-semibold glass-btn-active text-left flex flex-col gap-0.5">
-                  <span>Pythia-410M</span>
-                  <span class="text-[10px] opacity-80">24L • up to 50×</span>
+                <button type="button" aria-pressed="true" data-p1-exp="smollm2" class="p1-exp-btn px-3 py-2.5 rounded-xl text-xs font-mono font-semibold glass-btn-active text-left flex flex-col gap-0.5">
+                  <span>SmolLM2-1.7B</span>
+                  <span class="text-[10px] opacity-80">WSD • 38× Token Span → Cliff</span>
                 </button>
-                <button type="button" aria-pressed="false" data-pythia-model="1.4B" class="pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5">
-                  <span>Pythia-1.4B</span>
-                  <span class="text-[10px] opacity-75">24L • up to 12×</span>
-                </button>
-                <button type="button" aria-pressed="false" data-pythia-model="2.8B" class="pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5">
-                  <span class="text-rose-300">Pythia-2.8B</span>
-                  <span class="text-[10px] text-rose-300/85">32L • Spike Anomaly</span>
-                </button>
-                <button type="button" aria-pressed="false" data-pythia-model="6.9B" class="pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5">
-                  <span>Pythia-6.9B</span>
-                  <span class="text-[10px] opacity-75">32L • up to 2.3×</span>
+                <button type="button" aria-pressed="false" data-p1-exp="olmo" class="p1-exp-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5">
+                  <span class="text-sky-300">OLMo-1B vs 7B</span>
+                  <span class="text-[10px] opacity-75">LR Align • 142× vs. 21×</span>
                 </button>
               </div>
             </div>
 
             <div class="p-4 rounded-2xl liquid-subpanel border-l-2 border-l-amber-400/70 space-y-1.5">
-              <div class="font-mono text-xs text-amber-300 font-semibold" id="p1-fig1-card-title">Pythia-410M (L = 24)</div>
+              <div class="font-mono text-xs text-amber-300 font-semibold" id="p1-fig1-card-title">SmolLM2-1.7B (WSD Schedule, 0.26T → 11T Tokens)</div>
               <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed" id="p1-fig1-card-desc"></p>
             </div>
 
@@ -897,8 +889,8 @@
               <table class="w-full text-left border-collapse font-mono text-[11px] tabular-nums">
                 <thead>
                   <tr class="bg-white/5 text-slate-400 border-b border-white/10">
-                    <th class="py-2.5 px-3">Regime (α)</th>
-                    <th class="py-2.5 px-2 text-right">Base</th>
+                    <th class="py-2.5 px-3" id="p1-fig1-col0">Ckpt (α Chinchilla)</th>
+                    <th class="py-2.5 px-2 text-right">LR/LRₘ</th>
                     <th class="py-2.5 px-2 text-right">12.5%</th>
                     <th class="py-2.5 px-2 text-right">25%</th>
                     <th class="py-2.5 px-2 text-right">37.5%</th>
@@ -914,20 +906,15 @@
             <div class="rounded-2xl liquid-subpanel p-4 sm:p-6">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-white">Perplexity Degradation vs. Pruning Ratio (Log₁₀ Scale)</h3>
-                  <p class="font-mono text-[11px] text-slate-400 mt-0.5">Hover or focus any data point for exact Table 1 raw PPL &amp; ΔPPL(%)</p>
+                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-white" id="p1-fig1-chart-title">SmolLM2-1.7B WSD: Flat Constant-LR Plateau &amp; Stage 4 Decay Cliff</h3>
+                  <p class="font-mono text-[11px] text-slate-400 mt-0.5" id="p1-fig1-chart-sub">Exact Table 27 SLEB Pile-Val ΔPPL(%) • Hover or focus any point</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-300">
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>0.25×</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>1.0×</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>2.0×</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span><span id="p1-fig1-terminal-legend">50× (300B)</span></span>
-                </div>
+                <div id="p1-fig1-legend" class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-300"></div>
               </div>
               <div class="md:hidden mb-1.5 flex justify-end"><span class="font-mono text-[10px] text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/10">Swipe chart →</span></div>
               <div class="relative">
                 <div class="h-[365px] w-full chart-scroller chart-scroller-wide">
-                  <svg id="p1-fig1-svg" role="img" aria-label="Pythia relative perplexity degradation vs pruning ratio on a log10 scale" viewBox="0 0 700 365" class="w-full h-full overflow-visible"></svg>
+                  <svg id="p1-fig1-svg" role="img" aria-label="Effect of learning-rate cooldown on static layer pruning sensitivity" viewBox="0 0 700 365" class="w-full h-full overflow-visible"></svg>
                 </div>
                 <div id="p1-fig1-tooltip" class="hidden pointer-events-none absolute z-30 liquid-popup px-3.5 py-2.5 rounded-xl text-xs font-mono text-white max-w-xs tabular-nums"></div>
               </div>
@@ -935,46 +922,54 @@
           </div>
         </div>
 
-        <!-- TAB 2: OLMo-1B Extreme Overtraining -->
+        <!-- TAB 2: Metric Failure (SLEB vs One-Shot BI) & Top-1% Outlier Masking -->
         <div id="p1-panel-fig2" role="tabpanel" aria-labelledby="p1-tab-fig2" class="p1-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-4 space-y-3.5">
-            <div class="p-5 rounded-2xl liquid-subpanel space-y-3">
-              <div class="font-mono text-xs uppercase tracking-wider text-sky-300 font-semibold">Three-Stage Phase Transition</div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-2xl liquid-subpanel border-l-2 border-l-emerald-400/80 space-y-2.5">
+              <div class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-semibold">Why Cosine BI Breaks: Attention-Sink Distortion</div>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Tracking <strong class="text-white">OLMo-1B (16 layers, SwiGLU, non-parametric LayerNorm)</strong> across 9 checkpoints from <strong class="text-white">23B (1×)</strong> to <strong class="text-amber-300">3.05T tokens (128×)</strong>:
+                Initial-token <strong class="text-white">attention sinks</strong> and channel-level <strong class="text-white">massive activation outliers</strong> carry large, nearly static norms across layers—keeping cosine similarity artificially close to 1 even when a layer substantially transforms the remaining 99% of dimensions.
               </p>
-              <div class="space-y-2.5 text-xs text-slate-300">
-                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                  <strong class="text-sky-300 font-mono">1. Early Differentiation (1×–4×):</strong> 23B–96B tokens; p = 0.50 degradation rises from +365% to +600%.
-                </div>
-                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
-                  <strong class="text-emerald-300 font-mono">2. Metastable Plateau (4×–32×):</strong> 96B–767B tokens; p = 0.125 stays flat within <strong class="text-white">+16.0%–18.2%</strong>.
-                </div>
-                <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-400/25">
-                  <strong class="text-rose-300 font-mono">3. Saturation Cliff (64× → 128×):</strong> At 3.05T tokens (post-anneal), p = 0.125 jumps ~4× to <strong class="text-white">+69.5%</strong> and p = 0.50 collapses to <strong class="text-rose-300">+7,160%</strong>.
-                </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Masking out just the <strong class="text-amber-300">top-1% largest-magnitude channels</strong> raises mean BI by <strong class="text-white">2.54×</strong> on SmolLM2-1.7B (8.1× Chinchilla), <strong class="text-white">1.71×</strong> at SmolLM2 main (341.5× Chinchilla), and <strong class="text-white">1.76×</strong> on Pythia-6.9B—versus only <strong class="text-sky-300">1.06×–1.11×</strong> on OLMo, explaining why One-Shot BI stays close to SLEB on OLMo (median 1.13× ratio) but collapses on SmolLM2 (17.14×).
+              </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl liquid-subpanel">
+              <div class="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Terminal Pile-Val PPL at p = 0.50 (Table 3)</span>
+                <span class="font-mono text-[10px] text-emerald-300 font-semibold">3.3×–984.2× lower PPL</span>
               </div>
+              <table class="w-full text-left border-collapse font-mono text-[11px] tabular-nums">
+                <thead>
+                  <tr class="bg-white/5 text-slate-400 border-b border-white/10">
+                    <th class="py-2 px-3">Model (Terminal)</th>
+                    <th class="py-2 px-2 text-right">One-Shot BI</th>
+                    <th class="py-2 px-2 text-right">SLEB</th>
+                    <th class="py-2 px-3 text-right">Reduction</th>
+                  </tr>
+                </thead>
+                <tbody id="p1-fig2-table-body" class="divide-y divide-white/5 text-slate-200"></tbody>
+              </table>
             </div>
           </div>
 
-          <div class="lg:col-span-8">
+          <div class="lg:col-span-7">
             <div class="rounded-2xl liquid-subpanel p-4 sm:p-6">
               <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-white">OLMo-1B Degradation Across 9 Checkpoints (1× to 128× Chinchilla)</h3>
-                  <p class="font-mono text-[11px] text-slate-400 mt-0.5">Exact Table 1 values • Hover or focus any point for base PPL &amp; ΔPPL(%)</p>
+                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-white">Top-1% Outlier / Sink Masking Exposes Hidden Layer Activity</h3>
+                  <p class="font-mono text-[11px] text-slate-400 mt-0.5">Exact Figure 4a mean Layer Block Influence (BI) • Hover or focus any bar pair</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-300">
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>12.5% (2/16L)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>25% (4/16L)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>37.5% (6/16L)</span>
-                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span>50% (8/16L)</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]"></span>Raw Cosine BI</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]"></span>Top-1% Masked BI</span>
                 </div>
               </div>
               <div class="md:hidden mb-1.5 flex justify-end"><span class="font-mono text-[10px] text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/10">Swipe chart →</span></div>
               <div class="relative">
                 <div class="h-[375px] w-full chart-scroller chart-scroller-wide">
-                  <svg id="p1-fig2-svg" role="img" aria-label="OLMo-1B perplexity degradation across 9 checkpoints from 1x to 128x Chinchilla density" viewBox="0 0 720 375" class="w-full h-full overflow-visible"></svg>
+                  <svg id="p1-fig2-svg" role="img" aria-label="Comparison of raw Cosine Block Influence and top 1 percent outlier masked Block Influence across models" viewBox="0 0 720 375" class="w-full h-full overflow-visible"></svg>
                 </div>
                 <div id="p1-fig2-tooltip" class="hidden pointer-events-none absolute z-30 liquid-popup px-3.5 py-2.5 rounded-xl text-xs font-mono text-white max-w-xs tabular-nums"></div>
               </div>
@@ -982,116 +977,102 @@
           </div>
         </div>
 
-        <!-- TAB 3: Verified Target Strata Migration & Redundancy Depletion -->
+        <!-- TAB 3: U-Shaped Pruned Perplexity, Static Pareto Limit & Layer-30 Norm Shock -->
         <div id="p1-panel-fig3" role="tabpanel" aria-labelledby="p1-tab-fig3" class="p1-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5 space-y-4">
-            <div class="p-5 rounded-2xl liquid-subpanel space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <label for="p1-alpha-slider" class="font-mono text-xs uppercase tracking-wider text-slate-300 font-semibold">Pythia-410M Token Density</label>
-                <span id="p1-alpha-badge" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-mono text-xs font-semibold tabular-nums">0.25× (Step 1k)</span>
+            <div class="p-4 rounded-2xl liquid-subpanel space-y-3">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-rose-300 font-semibold">Case Study • Pythia-2.8B Layer-30 Anomaly (Table 16)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" aria-pressed="false" data-p1-norm="base" class="p1-norm-btn px-2.5 py-2 rounded-xl text-[11px] font-mono font-medium glass-btn text-center">
+                  <div>Baseline</div>
+                  <div class="text-[9.5px] opacity-75">p=0 • 7.53</div>
+                </button>
+                <button type="button" aria-pressed="true" data-p1-norm="p375" class="p1-norm-btn px-2.5 py-2 rounded-xl text-[11px] font-mono font-semibold glass-btn-active text-center">
+                  <div class="text-rose-300">p = 0.375</div>
+                  <div class="text-[9.5px] text-rose-300/85">PPL 54,412</div>
+                </button>
+                <button type="button" aria-pressed="false" data-p1-norm="p500" class="p1-norm-btn px-2.5 py-2 rounded-xl text-[11px] font-mono font-medium glass-btn text-center">
+                  <div class="text-emerald-300">p = 0.500</div>
+                  <div class="text-[9.5px] opacity-80">PPL 665</div>
+                </button>
               </div>
-              <input id="p1-alpha-slider" type="range" min="0" max="4" step="1" value="0" class="glass-slider" />
-              <div class="flex justify-between font-mono text-[10px] text-slate-400 tabular-nums">
-                <span>0.25×</span>
-                <span>1.0×</span>
-                <span>2.0×</span>
-                <span>4.0×</span>
-                <span>50.0× (300B)</span>
-              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" id="p1-norm-desc"></p>
             </div>
 
             <div class="grid grid-cols-2 gap-3 tabular-nums">
               <div class="p-4 rounded-2xl liquid-subpanel">
-                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Mean BI (Table 3)</div>
-                <div class="font-serif text-2xl sm:text-3xl font-semibold text-amber-300 mt-1" id="p1-bi-mean-val">0.2000</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Higher = more layer work</div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">U-Shaped Crossovers</div>
+                <div class="font-serif text-2xl sm:text-3xl font-semibold text-amber-300 mt-1">93.9%</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">263/280 trajectories (50/56 SLEB)</div>
               </div>
               <div class="p-4 rounded-2xl liquid-subpanel">
-                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Redundancy ρ₀.₁₅</div>
-                <div class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-300 mt-1" id="p1-rho-val">50.00%</div>
-                <div class="text-[11px] text-slate-400 mt-0.5" id="p1-rho-sub">12 / 24 layers ≤ 0.15 BI</div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Zero-Shot Pareto Wins</div>
+                <div class="font-serif text-2xl sm:text-3xl font-semibold text-rose-300 mt-1">0 / 110</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Min gap +105.0% vs. dense small</div>
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl liquid-subpanel space-y-2.5">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Exact Redundancy Across Thresholds (Table 4)</div>
-              <div class="grid grid-cols-4 gap-2 text-center font-mono text-xs tabular-nums">
-                <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div class="text-[10px] text-slate-400">ρ₀.₁₀</div>
-                  <div id="p1-rho-10" class="text-white font-semibold mt-0.5">8.33%</div>
-                </div>
-                <div class="p-2 rounded-xl bg-white/[0.03] border border-emerald-400/30">
-                  <div class="text-[10px] text-emerald-300">ρ₀.₁₅</div>
-                  <div id="p1-rho-15" class="text-emerald-300 font-semibold mt-0.5">50.00%</div>
-                </div>
-                <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div class="text-[10px] text-slate-400">ρ₀.₂₀</div>
-                  <div id="p1-rho-20" class="text-white font-semibold mt-0.5">75.00%</div>
-                </div>
-                <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div class="text-[10px] text-slate-400">ρ₀.₂₅</div>
-                  <div id="p1-rho-25" class="text-white font-semibold mt-0.5">75.00%</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl liquid-subpanel border-l-2 border-l-rose-400/80 space-y-2">
-              <div class="font-mono text-[11px] uppercase tracking-wider text-rose-300 font-semibold">Excised Layers at p = 0.25 (Table 3)</div>
-              <div class="font-mono text-xs text-white bg-black/30 px-3 py-2 rounded-xl border border-white/10 tabular-nums" id="p1-dropped-indices">
-                [20, 21, 18, 19, 22, 23]
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed" id="p1-strata-explanation"></p>
+            <div class="p-4 rounded-2xl liquid-subpanel border-l-2 border-l-sky-400/80 space-y-1.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Single-Epoch Control (Pythia-410M)</div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Single-epoch training (<code class="font-mono text-[11px]">NonDeduped</code>, ≈0.90 ep) cuts SLEB degradation by <strong class="text-white">5%–53%</strong> vs. multi-epoch deduped (<code class="font-mono text-[11px]">+58.9% vs. +82.7%</code> at p=0.125; <code class="font-mono text-[11px]">+2,619.8% vs. +5,553.7%</code> at p=0.50)—showing repetition amplifies fragility without being the primary driver.
+              </p>
             </div>
           </div>
 
           <div class="lg:col-span-7 space-y-5">
             <div class="rounded-2xl liquid-subpanel p-4 sm:p-5">
-              <div class="mb-3">
-                <h3 class="font-serif text-lg font-semibold text-white">Target Strata Migration Across Depth (Pythia-410M, Layers 0–23)</h3>
-                <p class="font-mono text-[11px] text-slate-400">Exact Table 3 excised indices at p = 0.25 (6 layers) • Selection shifts from deep tail to early extractors</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-serif text-base sm:text-lg font-semibold text-white">Pythia-2.8B Residual Stream Norms (Layers 12–31, Table 16)</h3>
+                  <p class="font-mono text-[10px] text-slate-400">Dropping L16 &amp; L19–29 cuts L30 input norm by 52% (230.1 → 110.1), triggering a 4.24× update shock (62.3 → 264.5)</p>
+                </div>
               </div>
               <div class="md:hidden mb-1.5 flex justify-end"><span class="font-mono text-[10px] text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/10">Swipe chart →</span></div>
-              <div class="relative h-[165px] w-full chart-scroller chart-scroller-wide">
-                <svg id="p1-strata-map-svg" role="img" aria-label="Pythia-410M excised layer indices across layers 0 to 23 at p equals 0.25" viewBox="0 0 680 165" class="w-full h-full overflow-visible"></svg>
+              <div class="relative">
+                <div class="h-[200px] w-full chart-scroller chart-scroller-wide">
+                  <svg id="p1-norm-svg" role="img" aria-label="Pythia 2.8B layerwise residual stream update norms showing Layer 30 shock at p equals 0.375" viewBox="0 0 680 200" class="w-full h-full overflow-visible"></svg>
+                </div>
+                <div id="p1-norm-tooltip" class="hidden pointer-events-none absolute z-30 liquid-popup px-3 py-2 rounded-xl text-xs font-mono text-white tabular-nums"></div>
               </div>
             </div>
 
             <div class="rounded-2xl liquid-subpanel p-4 sm:p-5">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h3 class="font-serif text-base font-semibold text-white">Redundancy Ratio (ρ₀.₁₅) Depletion Across All 4 Pythia Scales</h3>
-                  <p class="font-mono text-[10px] text-slate-400">Exact Table 4 values • Vertical guide tracks selected Pythia-410M density</p>
+                  <h3 class="font-serif text-base font-semibold text-white">U-Shaped Absolute Pruned Perplexity Across Training (SLEB, Pile-Val)</h3>
+                  <p class="font-mono text-[10px] text-slate-400">Past optimal α*(p) (★), extra training &amp; LR cooldown worsen absolute pruned perplexity</p>
                 </div>
-                <div class="flex gap-3 font-mono text-[10px] text-slate-300">
-                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#34D399]"></span>410M</span>
-                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>1.4B</span>
-                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>2.8B</span>
-                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#FB7185]"></span>6.9B</span>
+                <div class="flex flex-wrap gap-2.5 font-mono text-[10px] text-slate-300">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#34D399]"></span>P-410M (0.125)</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>P-1.4B (0.25)</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span>OLMo-1B (0.375)</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#FB7185]"></span>SmolLM2 (0.375)</span>
                 </div>
               </div>
               <div class="relative">
-                <div class="h-[235px] w-full chart-scroller chart-scroller-wide">
-                  <svg id="p1-fig3-rho-svg" role="img" aria-label="Redundancy ratio rho 0.15 depletion across 4 Pythia model scales" viewBox="0 0 680 235" class="w-full h-full overflow-visible"></svg>
+                <div class="h-[220px] w-full chart-scroller chart-scroller-wide">
+                  <svg id="p1-ushape-svg" role="img" aria-label="U-shaped absolute pruned perplexity curves across token density under SLEB" viewBox="0 0 680 220" class="w-full h-full overflow-visible"></svg>
                 </div>
-                <div id="p1-rho-tooltip" class="hidden pointer-events-none absolute z-30 liquid-popup px-3 py-2 rounded-xl text-xs font-mono text-white tabular-nums"></div>
+                <div id="p1-ushape-tooltip" class="hidden pointer-events-none absolute z-30 liquid-popup px-3 py-2 rounded-xl text-xs font-mono text-white tabular-nums"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Always-Visible Practical Deployment Guidelines Bar (Section 6.1) -->
+        <!-- Always-Visible Practical Takeaways Bar -->
         <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Guideline 1 • Density Boundary</span>
-            <p class="text-slate-300 mt-1 leading-relaxed">Zero-shot pruning stays viable up to moderate overtraining (α ≤ 32× in OLMo-1B, p ≤ 0.25) but breaks under extreme saturation (50×–128×).</p>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Takeaway 1 • Prune Pre-Cooldown</span>
+            <p class="text-slate-300 mt-1 leading-relaxed">Unhealed static pruning degrades far less on constant-LR pre-decay checkpoints than on annealed weights—motivating pre-cooldown pruning followed by post-pruning annealing.</p>
           </div>
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Guideline 2 • Diagnostic Gating</span>
-            <p class="text-slate-300 mt-1 leading-relaxed">Measure ρ₀.₁₅ and ρ₀.₁₀ on a small calibration batch first; when ρ₀.₁₅ ≤ p or ρ₀.₁₀ → 0, require post-pruning healing (e.g., LoRA).</p>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Takeaway 2 • Prefer Loss Selection (SLEB)</span>
+            <p class="text-slate-300 mt-1 leading-relaxed">Attention sinks and top-1% activation outliers distort Cosine BI; direct calibration-loss selection (SLEB) cuts terminal p = 0.50 perplexity by 3.3×–984.2×.</p>
           </div>
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-rose-300 font-semibold">Guideline 3 • Contiguity Audit</span>
-            <p class="text-slate-300 mt-1 leading-relaxed">Always audit candidate excision sets for isolated mid-network gaps (as in Pythia-2.8B Layer 16) that sever co-adapted interfaces.</p>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-rose-300 font-semibold">Takeaway 3 • Healing Is Mandatory</span>
+            <p class="text-slate-300 mt-1 leading-relaxed">Zero-shot unhealed pruning wins 0/110 iso-parameter checks against smaller dense models (min gap +105.0%), making recovery fine-tuning or distillation essential.</p>
           </div>
         </div>
       </div>
@@ -1779,7 +1760,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
             <span class="font-mono text-[10px] uppercase tracking-wider text-rose-300 font-semibold">Verified Negative Result • Qwen-2.5 3B Instruct</span>
-            <p class="text-slate-300 mt-1 leading-relaxed">Applying M-BLT to densely pre-trained Qwen-2.5 3B Instruct failed to yield meaningful savings without accuracy loss—corroborating Paper 01's parameter saturation boundary.</p>
+            <p class="text-slate-300 mt-1 leading-relaxed">Applying M-BLT to densely pre-trained Qwen-2.5 3B Instruct failed to yield meaningful savings without accuracy loss—corroborating Paper 01's late-stage annealing &amp; overtraining fragility.</p>
           </div>
         </div>
       </div>
@@ -2263,19 +2244,19 @@
       // =====================================================================
       const paperModals = {
         paper1: {
-          kicker: 'Paper 01 • Preprint (Oct 23, 2026)',
-          title: 'Applicability of Static Layer Pruning in LLMs Relating to Training Tokens Per Parameter',
+          kicker: 'Paper 01 • Revised Preprint (2026)',
+          title: 'Disentangling Token Density and Learning-Rate Decay in Static Layer Pruning',
           body: `
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs tabular-nums">
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">Evaluated Runs</div><div class="text-white font-semibold mt-0.5">125 (80 Pythia + 45 OLMo)</div></div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">Pythia ρ (p=0.125)</div><div class="text-emerald-300 font-semibold mt-0.5">0.9657 (p-val = 1.38×10⁻⁹)</div></div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">Pythia LMM β_α</div><div class="text-amber-300 font-semibold mt-0.5">+0.569 ± 0.125 (p-val &lt; 0.001)</div></div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">Scope</div><div class="text-white font-semibold mt-0.5">48 Ckpts • 8 Models • 1,920 Evals</div></div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">OLMo-1B+7B SLEB</div><div class="text-emerald-300 font-semibold mt-0.5">β_LR = −0.346 (p &lt; 10⁻⁶)</div></div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] text-slate-400">SLEB vs. BI (p=0.50)</div><div class="text-amber-300 font-semibold mt-0.5">3.3×–984.2× PPL Cut</div></div>
             </div>
-            <p><strong class="text-white">Summary:</strong> Isolates normalized Chinchilla token density <code class="font-mono text-xs text-amber-200">α = D/(20N)</code> across Pythia (410M, 1.4B, 2.8B, 6.9B; 0.25×–50×) and OLMo-1B (1×–128×, up to 3.05T tokens). Disentangles token density from step count and cosine LR decay, diagnoses Coupled Intermediate Mismatch in Pythia-2.8B (+820,701% at p = 0.375 recovering to +10,987% at p = 0.50), and establishes diagnostic gating via ρ₀.₁₅ and ρ₀.₁₀.</p>
+            <p><strong class="text-white">Summary:</strong> Evaluates 48 checkpoints across 8 models (Pythia 410M–6.9B + 1-epoch control, OLMo-1B/7B, SmolLM2-1.7B up to 11T tokens / 341.5× Chinchilla-optimal), 5 static pruning methods, and 2 corpora (Pile-Val, FineWeb-Edu). Proves late-stage pruning fragility tracks learning-rate cooldown rather than token count alone (flat 38× constant-LR token span on SmolLM2-1.7B before Stage 4 spike; OLMo-1B/7B align by LR/LR_max across a ~7× Chinchilla density gap, 142× vs. 21×), documents U-shaped pruned perplexity (93.9% crossovers; 0/110 unhealed iso-parameter wins), shows top-1% attention-sink outliers distort Cosine BI (up to 2.54×), and traces Pythia-2.8B's p = 0.375 spike to a Layer 30 input-scale mismatch (−52% input norm → 4.24× update shock).</p>
           `,
           doiUrl: 'https://doi.org/10.5281/zenodo.23602430',
           doiLabel: '10.5281/ZENODO.23602430',
-          bibtex: `@misc{sharma2026staticpruning,\n  title={Applicability of Static Layer Pruning in LLMs Relating to Training Tokens Per Parameter},\n  author={Shivansh Sharma},\n  year={2026},\n  month={October},\n  doi={10.5281/zenodo.23602430},\n  url={https://doi.org/10.5281/zenodo.23602430}\n}`
+          bibtex: `@misc{sharma2026disentangling,\n  title={Disentangling Token Density and Learning-Rate Decay in Static Layer Pruning},\n  author={Shivansh Sharma},\n  year={2026},\n  doi={10.5281/zenodo.23602430},\n  url={https://doi.org/10.5281/zenodo.23602430}\n}`
         },
         paper2: {
           kicker: 'Paper 02 • Preprint (Oct 28, 2026)',
@@ -2600,56 +2581,13 @@
       });
 
       // =====================================================================
-      // PAPER 01: PYTHIA & OLMO-1B (EXACT TABLES 1, 3, 4 + AXIS TITLES)
+      // PAPER 01: DISENTANGLING TOKEN DENSITY & LR DECAY (EXACT PAPER TABLES)
       // =====================================================================
       function fmtDelta(v) {
         if (v >= 1000000) return '+' + (v / 1000000).toFixed(2) + 'M%';
         if (v >= 10000) return '+' + (v / 1000).toFixed(1) + 'k%';
-        return '+' + v.toLocaleString() + '%';
+        return '+' + v.toLocaleString(undefined, { maximumFractionDigits: 1 }) + '%';
       }
-
-      const pythiaData = {
-        '410M': {
-          title: 'Pythia-410M (L = 24)',
-          desc: 'At compute-optimal density (1.0×), pruning 12.5% of layers adds only +14.4% ΔPPL. At terminal density (50×, 300B tokens), redundancy collapses to 0.00% and the same 12.5% cut causes +190% ΔPPL (+34,658% at p = 0.50).',
-          regimes: [
-            { alpha: '0.25×', step: '1k', base: 39.94, dppl: [6.5, 55.6, 197, 500], raw: [42.56, 62.14, 118.45, 239.54], color: '#34D399' },
-            { alpha: '1.0×', step: '3k', base: 16.44, dppl: [14.4, 101, 159, 623], raw: [18.81, 33.05, 42.57, 118.88], color: '#38BDF8' },
-            { alpha: '2.0×', step: '6k', base: 13.25, dppl: [25.5, 71.8, 309, 816], raw: [16.63, 22.76, 54.23, 121.42], color: '#FBBF24' },
-            { alpha: '50× (300B)', step: '143k', base: 9.81, dppl: [190, 1278, 9819, 34658], raw: [28.43, 135.12, 972.78, 3409], color: '#FB7185' }
-          ]
-        },
-        '1.4B': {
-          title: 'Pythia-1.4B (L = 24)',
-          desc: 'At p = 0.25, ΔPPL more than triples from +62.5% at compute-optimal 1.0× to +204% at terminal 12× (300B tokens), mirroring the collapse of ρ₀.₁₅ from 29.17% at 1.0× (50.0% at 0.25×) to 0.00% at 12×.',
-          regimes: [
-            { alpha: '0.25×', step: '3k', base: 13.91, dppl: [16.9, 78.2, 164, 458], raw: [16.26, 24.79, 36.76, 77.64], color: '#34D399' },
-            { alpha: '1.0×', step: '12k', base: 9.82, dppl: [18.8, 62.5, 170, 674], raw: [11.66, 15.96, 26.55, 76.00], color: '#38BDF8' },
-            { alpha: '2.0×', step: '23k', base: 8.97, dppl: [22.3, 74.2, 245, 731], raw: [10.97, 15.62, 30.97, 74.54], color: '#FBBF24' },
-            { alpha: '12× (300B)', step: '143k', base: 7.61, dppl: [71.7, 204, 739, 12213], raw: [13.07, 23.16, 63.87, 936.89], color: '#FB7185' }
-          ]
-        },
-        '2.8B': {
-          title: 'Pythia-2.8B (L = 32) — Coupled Intermediate Mismatch',
-          desc: 'At terminal 6× density, p = 0.375 excises Layer 16 in isolation while retaining Layers 15 and 17–18, spiking perplexity to 55,201 (+820,701%). Pruning further to p = 0.50 removes Layers 15–30 contiguously, recovering by >70× to PPL 745.64 (+10,987%).',
-          regimes: [
-            { alpha: '0.25×', step: '6k', base: 10.39, dppl: [13.7, 54.1, 184, 404], raw: [11.82, 16.01, 29.51, 52.35], color: '#34D399' },
-            { alpha: '1.0×', step: '24k', base: 8.16, dppl: [18.6, 54.4, 151, 785], raw: [9.68, 12.60, 20.53, 72.23], color: '#38BDF8' },
-            { alpha: '2.0×', step: '48k', base: 7.55, dppl: [21.4, 78.7, 271, 2049], raw: [9.17, 13.49, 28.03, 162.26], color: '#FBBF24' },
-            { alpha: '6× (300B)', step: '143k', base: 6.73, dppl: [30.3, 215, 820701, 10987], raw: [8.76, 21.20, 55201, 745.64], color: '#FB7185' }
-          ]
-        },
-        '6.9B': {
-          title: 'Pythia-6.9B (L = 32)',
-          desc: 'Controlling for cosine LR decay at matched α = 2.0×, Pythia-6.9B (85.3% through schedule) and Pythia-410M (4.2% through schedule) cluster tightly at p = 0.125 (+28.4% vs +25.5%), confirming token density—not step count—governs compressibility.',
-          regimes: [
-            { alpha: '0.25×', step: '15k', base: 8.65, dppl: [12.6, 83.1, 521, 14130], raw: [9.74, 15.84, 53.69, 1231], color: '#34D399' },
-            { alpha: '1.0×', step: '61k', base: 7.04, dppl: [19.1, 82.4, 604, 73325], raw: [8.39, 12.84, 49.55, 5168], color: '#38BDF8' },
-            { alpha: '2.0×', step: '122k', base: 6.46, dppl: [28.4, 233, 6153, 1009388], raw: [8.30, 21.54, 404.23, 65258], color: '#FBBF24' },
-            { alpha: '2.3× (300B)', step: '143k', base: 6.45, dppl: [30.3, 277, 6312, 1030234], raw: [8.40, 24.35, 413.58, 66461], color: '#FB7185' }
-          ]
-        }
-      };
 
       function bindPointTooltip(svg, selector, tooltip, formatter) {
         allChartTooltips.add(tooltip);
@@ -2679,298 +2617,454 @@
       const supDigits = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
       const toSup = (n) => String(n).split('').map(c => supDigits[c] || c).join('');
 
-      function renderPythiaChart(modelKey) {
-        const data = pythiaData[modelKey];
-        document.getElementById('p1-fig1-card-title').textContent = data.title;
-        document.getElementById('p1-fig1-card-desc').textContent = data.desc;
-        const termLegend = document.getElementById('p1-fig1-terminal-legend');
-        if (termLegend) termLegend.textContent = data.regimes[3].alpha;
+      // --- TAB 1 DATA: SmolLM2-1.7B WSD (Table 27) & OLMo-1B/7B LR Alignment (Tables 21 & 24) ---
+      const smollm2Wsd = [
+        { ckpt: 's125k', tok: '0.26T', alpha: 8.14, lr: 1.00, base: 9.35, dppl: [22.1, 89.1, 295.3, 1815.1], ppl: [11.42, 17.69, 36.98, 179.13] },
+        { ckpt: 's500k', tok: '1.05T', alpha: 32.55, lr: 1.00, base: 8.70, dppl: [26.6, 117.3, 512.0, 1772.0], ppl: [11.01, 18.90, 53.23, 162.81] },
+        { ckpt: 's1000k', tok: '2.10T', alpha: 65.10, lr: 1.00, base: 8.46, dppl: [26.6, 99.7, 366.1, 1731.0], ppl: [10.71, 16.89, 39.42, 154.85] },
+        { ckpt: 's2000k', tok: '4.19T', alpha: 130.20, lr: 1.00, base: 8.31, dppl: [32.2, 106.7, 383.3, 2767.0], ppl: [10.98, 17.17, 40.14, 238.15] },
+        { ckpt: 's2750k', tok: '5.77T', alpha: 179.03, lr: 1.00, base: 8.28, dppl: [30.3, 99.7, 331.1, 1416.5], ppl: [10.79, 16.53, 35.69, 125.56] },
+        { ckpt: 's4750k', tok: '9.96T', alpha: 309.23, lr: 1.00, base: 8.01, dppl: [28.5, 93.9, 309.6, 1583.1], ppl: [10.30, 15.54, 32.82, 134.86] },
+        { ckpt: 'main', tok: '11.0T', alpha: 341.46, lr: 0.00, base: 7.37, dppl: [39.2, 134.5, 1024.4, 6988.4], ppl: [10.26, 17.28, 82.88, 522.46] }
+      ];
 
-        document.getElementById('p1-fig1-table-body').innerHTML = data.regimes.map(r => `
-          <tr class="hover:bg-white/[0.04]">
-            <td class="py-2 px-3 font-semibold" style="color:${r.color}">${r.alpha}</td>
-            <td class="py-2 px-2 text-right text-slate-300">${r.base.toFixed(2)}</td>
-            <td class="py-2 px-2 text-right">${fmtDelta(r.dppl[0])}</td>
-            <td class="py-2 px-2 text-right">${fmtDelta(r.dppl[1])}</td>
-            <td class="py-2 px-2 text-right font-semibold">${fmtDelta(r.dppl[2])}</td>
-            <td class="py-2 px-3 text-right">${fmtDelta(r.dppl[3])}</td>
+      const olmo1bSleb = [
+        { ckpt: 's11k', alpha: 1.07, lr: 1.000, base: 18.93, dppl: [18.4, 59.8, 131.8, 335.3] },
+        { ckpt: 's23k', alpha: 2.24, lr: 1.000, base: 15.54, dppl: [18.4, 61.0, 162.4, 421.5] },
+        { ckpt: 's46k', alpha: 4.47, lr: 0.998, base: 13.63, dppl: [18.6, 60.3, 158.2, 420.9] },
+        { ckpt: 's91k', alpha: 8.85, lr: 0.991, base: 12.57, dppl: [15.6, 53.0, 129.2, 399.3] },
+        { ckpt: 's183k', alpha: 17.83, lr: 0.965, base: 11.93, dppl: [15.2, 56.9, 149.6, 434.6] },
+        { ckpt: 's366k', alpha: 35.72, lr: 0.863, base: 11.48, dppl: [15.3, 47.5, 190.3, 568.8] },
+        { ckpt: 's733k', alpha: 71.53, lr: 0.533, base: 10.87, dppl: [16.7, 52.5, 171.4, 622.8] },
+        { ckpt: 's1431k', alpha: 139.70, lr: 0.100, base: 10.08, dppl: [23.3, 70.9, 291.0, 1229.5] },
+        { ckpt: 'main', alpha: 142.03, lr: 0.000, base: 9.34, dppl: [26.3, 80.0, 312.0, 1368.4] }
+      ];
+
+      const olmo7bSleb = [
+        { ckpt: 's31k', alpha: 1.00, lr: 0.996, base: 11.49, dppl: [11.0, 40.4, 105.8, 240.2] },
+        { ckpt: 's124k', alpha: 4.01, lr: 0.937, base: 9.19, dppl: [9.6, 31.2, 77.4, 175.7] },
+        { ckpt: 's496k', alpha: 16.06, lr: 0.294, base: 7.93, dppl: [15.3, 43.6, 122.0, 275.0] },
+        { ckpt: 's642.6k', alpha: 20.81, lr: 0.123, base: 7.33, dppl: [17.8, 56.1, 159.9, 313.1] },
+        { ckpt: 'main', alpha: 21.23, lr: 0.000, base: 7.08, dppl: [19.4, 61.0, 168.4, 316.6] }
+      ];
+
+      function renderP1CooldownChart(mode) {
+        const svg = document.getElementById('p1-fig1-svg');
+        const tooltip = document.getElementById('p1-fig1-tooltip');
+        const legend = document.getElementById('p1-fig1-legend');
+        const pad = { l: 70, r: 28, t: 38, b: 54 };
+        const w = 700 - pad.l - pad.r;
+        const h = 365 - pad.t - pad.b;
+
+        if (mode === 'smollm2') {
+          document.getElementById('p1-fig1-card-title').textContent = 'SmolLM2-1.7B (WSD Schedule, 0.26T → 11T Tokens)';
+          document.getElementById('p1-fig1-card-desc').textContent = 'Holding LR constant keeps SLEB pruning sensitivity flat across a 38× token span (α = 8.14× → 309.23× Chinchilla-optimal; Stage 1 OLS slope β_logα = +0.0177, p = 0.619). Adding just 10.4% more tokens during Stage 4 LR cooldown (1.0 → 0.0) more than triples p = 0.375 degradation (+309.6% → +1,024.4%) and more than quadruples p = 0.50 (+1,583.1% → +6,988.4%).';
+          document.getElementById('p1-fig1-chart-title').textContent = 'SmolLM2-1.7B WSD: Flat Constant-LR Plateau & Stage 4 Decay Cliff';
+          document.getElementById('p1-fig1-chart-sub').textContent = 'Exact Table 27 SLEB Pile-Val ΔPPL(%) • Hover or focus any point';
+          document.getElementById('p1-fig1-col0').textContent = 'Ckpt (α Chinchilla)';
+          document.getElementById('p1-fig1-table-body').innerHTML = smollm2Wsd.map((r, i) => `
+            <tr class="hover:bg-white/[0.04] ${i === 6 ? 'bg-rose-500/10' : ''}">
+              <td class="py-1.5 px-3 font-semibold ${i === 6 ? 'text-rose-300' : 'text-slate-200'}">${r.ckpt} (${r.alpha.toFixed(0)}×)</td>
+              <td class="py-1.5 px-2 text-right ${i === 6 ? 'text-rose-300 font-semibold' : 'text-emerald-300'}">${r.lr.toFixed(2)}</td>
+              <td class="py-1.5 px-2 text-right">${fmtDelta(r.dppl[0])}</td>
+              <td class="py-1.5 px-2 text-right">${fmtDelta(r.dppl[1])}</td>
+              <td class="py-1.5 px-2 text-right font-semibold">${fmtDelta(r.dppl[2])}</td>
+              <td class="py-1.5 px-3 text-right">${fmtDelta(r.dppl[3])}</td>
+            </tr>
+          `).join('');
+
+          const series = [
+            { idx: 0, name: 'p = 0.125', color: '#34D399' },
+            { idx: 1, name: 'p = 0.250', color: '#38BDF8' },
+            { idx: 2, name: 'p = 0.375', color: '#FBBF24' },
+            { idx: 3, name: 'p = 0.500', color: '#FB7185' }
+          ];
+          legend.innerHTML = series.map(s => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>`).join('');
+
+          const minLogX = Math.log10(7), maxLogX = Math.log10(400);
+          const minLogY = 1.0, maxLogY = 4.05;
+          const xOf = (a) => pad.l + ((Math.log10(a) - minLogX) / (maxLogX - minLogX)) * w;
+          const yOf = (v) => pad.t + h - ((Math.log10(Math.max(v, 10)) - minLogY) / (maxLogY - minLogY)) * h;
+
+          let html = '';
+          const xPre = xOf(309.23), xEnd = xOf(341.46);
+          html += `<rect x="${xOf(8.14)}" y="${pad.t}" width="${xPre - xOf(8.14)}" height="${h}" fill="rgba(52,211,153,0.06)" rx="6" />`;
+          html += `<rect x="${xPre}" y="${pad.t}" width="${pad.l + w - xPre}" height="${h}" fill="rgba(251,113,133,0.12)" rx="6" />`;
+          html += `<line x1="${xPre}" y1="${pad.t}" x2="${xPre}" y2="${pad.t + h}" stroke="rgba(251,113,133,0.5)" stroke-dasharray="4,3" />`;
+
+          [10, 100, 1000, 10000].forEach(val => {
+            const gy = yOf(val);
+            html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4" />`;
+            html += `<text x="${pad.l - 10}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">10${toSup(Math.log10(val))}%</text>`;
+          });
+          [10, 30, 100, 300].forEach(av => {
+            const gx = xOf(av);
+            html += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + h}" stroke="rgba(255,255,255,0.05)" />`;
+            html += `<text x="${gx}" y="${pad.t + h + 20}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10">${av}×</text>`;
+          });
+
+          html += `<text x="${pad.l + w / 2}" y="${pad.t + h + 44}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Chinchilla Token Density α = D / (20 N_non-emb) [1× = compute-optimal, log₁₀]</text>`;
+          html += `<text x="16" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 16 ${pad.t + h / 2})">SLEB ΔPPL (%, log₁₀)</text>`;
+
+          html += `<rect x="${xOf(16)}" y="6" width="235" height="22" rx="7" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.35)" />`;
+          html += `<text x="${xOf(16) + 117.5}" y="20.5" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Constant LR = 1.0 (38× Flat Plateau)</text>`;
+          html += `<rect x="${pad.l + w - 196}" y="6" width="196" height="22" rx="7" fill="rgba(251,113,133,0.16)" stroke="rgba(251,113,133,0.45)" />`;
+          html += `<text x="${pad.l + w - 98}" y="20.5" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Stage 4 Decay Cliff (LR: 1→0)</text>`;
+
+          series.forEach(s => {
+            const pts = smollm2Wsd.map(d => `${xOf(d.alpha)},${yOf(d.dppl[s.idx])}`).join(' ');
+            html += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+            smollm2Wsd.forEach(d => {
+              const cx = xOf(d.alpha), cy = yOf(d.dppl[s.idx]);
+              html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-title="SmolLM2-1.7B • ${d.ckpt} (${d.tok})" data-sub="α = ${d.alpha}× • LR/LRmax = ${d.lr.toFixed(2)} • ${s.name}" data-ppl="Base ${d.base} → Pruned ${d.ppl[s.idx]}" data-dppl="${d.dppl[s.idx]}">
+                <circle cx="${cx}" cy="${cy}" r="13" fill="transparent" />
+                <circle cx="${cx}" cy="${cy}" r="9" fill="${s.color}" class="svg-pt-halo" />
+                <circle cx="${cx}" cy="${cy}" r="4.8" fill="#0B0E17" stroke="${s.color}" stroke-width="2.4" />
+              </g>`;
+            });
+          });
+
+          svg.innerHTML = html;
+        } else {
+          document.getElementById('p1-fig1-card-title').textContent = 'OLMo-1B (1×→142×) vs. OLMo-7B (1×→21×) on Dolma 1.7';
+          document.getElementById('p1-fig1-card-desc').textContent = 'Both models train on identical Dolma 1.7 data at fixed 4k context throughout cosine decay before the same 50B-token anneal. Despite a ~7× gap in terminal Chinchilla token density (142× vs. 21×), both align by LR/LR_max: pooled fixed-effects regression yields β_LR = −0.3464 (p = 1.57×10⁻⁷) and β_logα = +0.0004 (p = 0.983).';
+          document.getElementById('p1-fig1-chart-title').textContent = 'OLMo-1B vs. OLMo-7B: Cooldown Alignment Across 7× α Gap';
+          document.getElementById('p1-fig1-chart-sub').textContent = 'Exact Tables 21 & 24 SLEB Pile-Val ΔPPL(%) vs. LR/LR_max (1.0 → 0.0)';
+          document.getElementById('p1-fig1-col0').textContent = 'Model • Ckpt (α Chinchilla)';
+
+          const summaryRows = [
+            { label: 'OLMo-1B s11k (1×)', lr: 1.00, dppl: olmo1bSleb[0].dppl, col: 'text-sky-300' },
+            { label: 'OLMo-1B s366k (36×)', lr: 0.86, dppl: olmo1bSleb[5].dppl, col: 'text-sky-300' },
+            { label: 'OLMo-1B s733k (72×)', lr: 0.53, dppl: olmo1bSleb[6].dppl, col: 'text-sky-300' },
+            { label: 'OLMo-1B main (142×)', lr: 0.00, dppl: olmo1bSleb[8].dppl, col: 'text-sky-300 font-semibold' },
+            { label: 'OLMo-7B s31k (1×)', lr: 1.00, dppl: olmo7bSleb[0].dppl, col: 'text-amber-300' },
+            { label: 'OLMo-7B s496k (16×)', lr: 0.29, dppl: olmo7bSleb[2].dppl, col: 'text-amber-300' },
+            { label: 'OLMo-7B main (21×)', lr: 0.00, dppl: olmo7bSleb[4].dppl, col: 'text-amber-300 font-semibold' }
+          ];
+          document.getElementById('p1-fig1-table-body').innerHTML = summaryRows.map(r => `
+            <tr class="hover:bg-white/[0.04]">
+              <td class="py-1.5 px-3 ${r.col}">${r.label}</td>
+              <td class="py-1.5 px-2 text-right text-slate-300">${r.lr.toFixed(2)}</td>
+              <td class="py-1.5 px-2 text-right">${fmtDelta(r.dppl[0])}</td>
+              <td class="py-1.5 px-2 text-right">${fmtDelta(r.dppl[1])}</td>
+              <td class="py-1.5 px-2 text-right">${fmtDelta(r.dppl[2])}</td>
+              <td class="py-1.5 px-3 text-right">${fmtDelta(r.dppl[3])}</td>
+            </tr>
+          `).join('');
+
+          legend.innerHTML = `
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[#38BDF8]"></span>OLMo-1B (solid)</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 border-t-2 border-dashed border-[#FBBF24]"></span>OLMo-7B (dashed)</span>
+            <span class="text-slate-400">• p = 0.125, 0.25, 0.50</span>
+          `;
+
+          // X-axis reversed: LR/LRmax from 1.0 (left) to 0.0 (right)
+          const xOf = (lr) => pad.l + (1.0 - lr) * w;
+          const minLogY = 0.9, maxLogY = 3.35;
+          const yOf = (v) => pad.t + h - ((Math.log10(Math.max(v, 8)) - minLogY) / (maxLogY - minLogY)) * h;
+
+          let html = '';
+          [10, 100, 1000].forEach(val => {
+            const gy = yOf(val);
+            html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4" />`;
+            html += `<text x="${pad.l - 10}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">10${toSup(Math.log10(val))}%</text>`;
+          });
+          [1.0, 0.8, 0.6, 0.4, 0.2, 0.0].forEach(lr => {
+            const gx = xOf(lr);
+            html += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + h}" stroke="rgba(255,255,255,0.05)" />`;
+            html += `<text x="${gx}" y="${pad.t + h + 20}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10">${lr.toFixed(1)}</text>`;
+          });
+          html += `<text x="${pad.l + w / 2}" y="${pad.t + h + 44}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Learning-Rate Fraction LR / LR_max (Cosine Cooldown →)</text>`;
+          html += `<text x="16" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 16 ${pad.t + h / 2})">SLEB ΔPPL (%, log₁₀)</text>`;
+
+          const ratioSpecs = [
+            { idx: 0, label: 'p = 0.125', col1: '#34D399', col7: '#6EE7B7' },
+            { idx: 1, label: 'p = 0.250', col1: '#38BDF8', col7: '#7DD3FC' },
+            { idx: 3, label: 'p = 0.500', col1: '#FB7185', col7: '#FBBF24' }
+          ];
+
+          ratioSpecs.forEach(rs => {
+            const pts1 = olmo1bSleb.map(d => `${xOf(d.lr)},${yOf(d.dppl[rs.idx])}`).join(' ');
+            html += `<polyline points="${pts1}" fill="none" stroke="${rs.col1}" stroke-width="2.4" />`;
+            olmo1bSleb.forEach(d => {
+              const cx = xOf(d.lr), cy = yOf(d.dppl[rs.idx]);
+              html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-title="OLMo-1B • ${d.ckpt}" data-sub="α = ${d.alpha}× • LR/LRmax = ${d.lr.toFixed(3)} • ${rs.label}" data-ppl="Base PPL: ${d.base}" data-dppl="${d.dppl[rs.idx]}">
+                <circle cx="${cx}" cy="${cy}" r="11" fill="transparent" />
+                <circle cx="${cx}" cy="${cy}" r="4.2" fill="#0B0E17" stroke="${rs.col1}" stroke-width="2.2" />
+              </g>`;
+            });
+
+            const pts7 = olmo7bSleb.map(d => `${xOf(d.lr)},${yOf(d.dppl[rs.idx])}`).join(' ');
+            html += `<polyline points="${pts7}" fill="none" stroke="${rs.col7}" stroke-width="2.2" stroke-dasharray="5,4" />`;
+            olmo7bSleb.forEach(d => {
+              const cx = xOf(d.lr), cy = yOf(d.dppl[rs.idx]);
+              html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-title="OLMo-7B • ${d.ckpt}" data-sub="α = ${d.alpha}× • LR/LRmax = ${d.lr.toFixed(3)} • ${rs.label}" data-ppl="Base PPL: ${d.base}" data-dppl="${d.dppl[rs.idx]}">
+                <circle cx="${cx}" cy="${cy}" r="11" fill="transparent" />
+                <rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" rx="1.5" fill="#0B0E17" stroke="${rs.col7}" stroke-width="2.2" />
+              </g>`;
+            });
+          });
+
+          svg.innerHTML = html;
+        }
+
+        tooltip.classList.add('hidden');
+        bindPointTooltip(svg, 'g[data-title]', tooltip, (c) => `
+          <div class="text-amber-300 font-semibold mb-1">${c.getAttribute('data-title')}</div>
+          <div class="text-slate-300">${c.getAttribute('data-sub')}</div>
+          <div class="text-slate-400">${c.getAttribute('data-ppl')}</div>
+          <div class="text-white font-semibold mt-0.5">SLEB ΔPPL: ${fmtDelta(Number(c.getAttribute('data-dppl')))}</div>
+        `);
+      }
+
+      document.querySelectorAll('.p1-exp-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.p1-exp-btn').forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'p1-exp-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5';
+          });
+          this.setAttribute('aria-pressed', 'true');
+          this.className = 'p1-exp-btn px-3 py-2.5 rounded-xl text-xs font-mono font-semibold glass-btn-active text-left flex flex-col gap-0.5';
+          renderP1CooldownChart(this.getAttribute('data-p1-exp'));
+        });
+      });
+
+      // --- TAB 2 DATA: Table 3 (SLEB vs One-Shot BI) & Figure 4a (Outlier-Masked BI) ---
+      const table3Data = [
+        { model: 'Pythia-6.9B', bi: '73,391.58', sleb: '74.57', cut: '984.2×' },
+        { model: 'SmolLM2-1.7B', bi: '21,030.62', sleb: '522.46', cut: '40.3×' },
+        { model: 'Pythia-410M (1-ep)', bi: '4,444.46', sleb: '291.03', cut: '15.3×' },
+        { model: 'Pythia-2.8B', bi: '665.14', sleb: '79.31', cut: '8.4×' },
+        { model: 'OLMo-1B', bi: '668.92', sleb: '137.14', cut: '4.9×' },
+        { model: 'Pythia-410M', bi: '2,936.41', sleb: '646.60', cut: '4.5×' },
+        { model: 'OLMo-7B', bi: '118.93', sleb: '29.49', cut: '4.0×' },
+        { model: 'Pythia-1.4B', bi: '978.11', sleb: '294.52', cut: '3.3×' }
+      ];
+
+      const outlierBiData = [
+        { label: 'P-410M', sub: '50×', raw: 0.2016, mask: 0.2276, ratio: '1.13×' },
+        { label: 'P-1.4B', sub: '12×', raw: 0.1305, mask: 0.1711, ratio: '1.31×' },
+        { label: 'P-2.8B', sub: '6×', raw: 0.0721, mask: 0.1132, ratio: '1.57×' },
+        { label: 'P-6.9B', sub: '2.3×', raw: 0.0611, mask: 0.1074, ratio: '1.76×', highlight: true },
+        { label: 'OLMo-1B', sub: '142×', raw: 0.2238, mask: 0.2478, ratio: '1.11×' },
+        { label: 'OLMo-7B', sub: '21×', raw: 0.1573, mask: 0.1674, ratio: '1.06×' },
+        { label: 'SmolLM2', sub: '8× S1', raw: 0.0615, mask: 0.1565, ratio: '2.54×', highlight: true },
+        { label: 'SmolLM2', sub: '341×', raw: 0.1292, mask: 0.2211, ratio: '1.71×', highlight: true }
+      ];
+
+      function renderP1OutlierChart() {
+        document.getElementById('p1-fig2-table-body').innerHTML = table3Data.map((r, i) => `
+          <tr class="hover:bg-white/[0.04] ${i < 2 ? 'bg-emerald-500/[0.06]' : ''}">
+            <td class="py-1.5 px-3 text-slate-200">${r.model}</td>
+            <td class="py-1.5 px-2 text-right text-rose-300">${r.bi}</td>
+            <td class="py-1.5 px-2 text-right text-emerald-300 font-semibold">${r.sleb}</td>
+            <td class="py-1.5 px-3 text-right text-amber-300 font-semibold">${r.cut}</td>
           </tr>
         `).join('');
 
-        const svg = document.getElementById('p1-fig1-svg');
-        const tooltip = document.getElementById('p1-fig1-tooltip');
-        const pad = { l: 74, r: 30, t: 36, b: 54 };
-        const w = 700 - pad.l - pad.r;
-        const h = 365 - pad.t - pad.b;
-        const ratios = [12.5, 25.0, 37.5, 50.0];
-
-        const allVals = data.regimes.flatMap(r => r.dppl);
-        const minLog = 0.5;
-        const maxLog = Math.max(4, Math.ceil(Math.log10(Math.max(...allVals))) + 0.3);
-
-        const xOf = (i) => pad.l + (i / 3) * w;
-        const yOf = (val) => pad.t + h - ((Math.log10(Math.max(val, 3.2)) - minLog) / (maxLog - minLog)) * h;
+        const svg = document.getElementById('p1-fig2-svg');
+        const tooltip = document.getElementById('p1-fig2-tooltip');
+        const pad = { l: 64, r: 24, t: 36, b: 60 };
+        const w = 720 - pad.l - pad.r;
+        const h = 375 - pad.t - pad.b;
+        const maxY = 0.28;
+        const yOf = (v) => pad.t + h - (v / maxY) * h;
 
         let html = '';
-        for (let exp = 1; exp <= Math.floor(maxLog); exp++) {
-          const gy = yOf(Math.pow(10, exp));
+        [0.00, 0.05, 0.10, 0.15, 0.20, 0.25].forEach(val => {
+          const gy = yOf(val);
           html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4" />`;
-          html += `<text x="${pad.l - 10}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">10${toSup(exp)}%</text>`;
-        }
-        ratios.forEach((rat, i) => {
-          const gx = xOf(i);
-          html += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + h}" stroke="rgba(255,255,255,0.05)" />`;
-          html += `<text x="${gx}" y="${pad.t + h + 22}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10.5">${rat}%</text>`;
+          html += `<text x="${pad.l - 10}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">${val.toFixed(2)}</text>`;
+        });
+        html += `<text x="16" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 16 ${pad.t + h / 2})">Mean Layer Block Influence (BI)</text>`;
+
+        const groupW = w / outlierBiData.length;
+        const barW = Math.min(24, groupW * 0.34);
+
+        outlierBiData.forEach((d, i) => {
+          const cx = pad.l + (i + 0.5) * groupW;
+          const xRaw = cx - barW - 2;
+          const xMask = cx + 2;
+          const yRaw = yOf(d.raw);
+          const yMask = yOf(d.mask);
+          const hRaw = (pad.t + h) - yRaw;
+          const hMask = (pad.t + h) - yMask;
+
+          html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-model="${d.label} (${d.sub})" data-raw="${d.raw.toFixed(4)}" data-mask="${d.mask.toFixed(4)}" data-ratio="${d.ratio}">
+            <rect x="${cx - groupW * 0.44}" y="${pad.t}" width="${groupW * 0.88}" height="${h}" fill="transparent" />
+            <rect x="${xRaw}" y="${yRaw}" width="${barW}" height="${hRaw}" rx="4" fill="rgba(56,189,248,0.82)" stroke="#7DD3FC" stroke-width="1" />
+            <rect x="${xMask}" y="${yMask}" width="${barW}" height="${hMask}" rx="4" fill="rgba(245,158,11,0.88)" stroke="#FDE68A" stroke-width="1" />
+            <text x="${cx}" y="${Math.min(yRaw, yMask) - 8}" text-anchor="middle" fill="${d.highlight ? '#FDE68A' : '#94A3B8'}" font-family="JetBrains Mono" font-size="9.5" font-weight="${d.highlight ? '700' : '500'}">${d.ratio}</text>
+            <text x="${cx}" y="${pad.t + h + 18}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9.5">${d.label}</text>
+            <text x="${cx}" y="${pad.t + h + 32}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">(${d.sub})</text>
+          </g>`;
         });
 
-        // Axis Titles
-        html += `<text x="${pad.l + w / 2}" y="${pad.t + h + 44}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Pruning Ratio (p)</text>`;
-        html += `<text x="16" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 16 ${pad.t + h / 2})">ΔPPL (%, log₁₀)</text>`;
+        svg.innerHTML = html;
+        bindPointTooltip(svg, 'g[data-model]', tooltip, (c) => `
+          <div class="text-amber-300 font-semibold mb-1">${c.getAttribute('data-model')}</div>
+          <div class="text-sky-300">Raw Cosine BI: ${c.getAttribute('data-raw')}</div>
+          <div class="text-amber-200">Top-1% Masked BI: ${c.getAttribute('data-mask')}</div>
+          <div class="text-white font-semibold mt-0.5">Mean BI Jump After Masking: ${c.getAttribute('data-ratio')}</div>
+        `);
+      }
 
-        data.regimes.forEach(reg => {
-          const pts = reg.dppl.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
-          html += `<polyline points="${pts}" fill="none" stroke="${reg.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
-          reg.dppl.forEach((v, i) => {
-            const cx = xOf(i), cy = yOf(v);
-            html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-regime="${reg.alpha}" data-ratio="${ratios[i]}" data-dppl="${v}" data-raw="${reg.raw[i]}" data-base="${reg.base}">
-              <circle cx="${cx}" cy="${cy}" r="14" fill="transparent" />
-              <circle cx="${cx}" cy="${cy}" r="10" fill="${reg.color}" class="svg-pt-halo" />
-              <circle cx="${cx}" cy="${cy}" r="5.5" fill="#0B0E17" stroke="${reg.color}" stroke-width="2.6" />
-            </g>`;
-          });
-        });
+      // --- TAB 3 DATA: Pythia-2.8B Layer 12-31 Norms (Table 16) & U-Shaped SLEB Curves ---
+      const p28Norms = [
+        { l: 12, bIn: 73.03, bUpd: 20.56, p375In: 73.03, p375Upd: 20.56, p500In: 73.03, p500Upd: 20.56 },
+        { l: 13, bIn: 76.52, bUpd: 25.05, p375In: 76.52, p375Upd: 25.05, p500In: 76.52, p500Upd: 25.05 },
+        { l: 14, bIn: 82.11, bUpd: 22.77, p375In: 82.11, p375Upd: 22.77, p500In: 82.11, p500Upd: 22.77 },
+        { l: 15, bIn: 84.22, bUpd: 23.01, p375In: 84.22, p375Upd: 23.01, p500In: null, p500Upd: null },
+        { l: 16, bIn: 89.74, bUpd: 23.46, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 17, bIn: 95.47, bUpd: 27.28, p375In: 89.74, p375Upd: 28.43, p500In: null, p500Upd: null },
+        { l: 18, bIn: 105.08, bUpd: 30.71, p375In: 98.81, p375Upd: 30.36, p500In: null, p500Upd: null },
+        { l: 19, bIn: 117.65, bUpd: 31.09, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 20, bIn: 130.03, bUpd: 36.13, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 21, bIn: 146.32, bUpd: 40.38, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 22, bIn: 163.31, bUpd: 46.62, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 23, bIn: 188.99, bUpd: 32.21, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 24, bIn: 203.98, bUpd: 29.50, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 25, bIn: 216.05, bUpd: 26.14, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 26, bIn: 222.27, bUpd: 25.44, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 27, bIn: 225.60, bUpd: 26.38, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 28, bIn: 229.25, bUpd: 28.26, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 29, bIn: 230.57, bUpd: 29.25, p375In: null, p375Upd: null, p500In: null, p500Upd: null },
+        { l: 30, bIn: 230.11, bUpd: 62.32, p375In: 110.14, p375Upd: 264.47, p500In: null, p500Upd: null },
+        { l: 31, bIn: 208.75, bUpd: 148.28, p375In: 218.13, p375Upd: 71.05, p500In: 84.22, p500Upd: 168.74 }
+      ];
 
-        if (modelKey === '2.8B') {
-          const sx = xOf(2), sy = yOf(820701);
-          html += `<circle cx="${sx}" cy="${sy}" r="11" fill="none" stroke="#FB7185" stroke-width="1.5" stroke-opacity="0.6" />`;
-          html += `<rect x="${pad.l}" y="4" width="392" height="22" rx="7" fill="rgba(251,113,133,0.14)" stroke="rgba(251,113,133,0.45)" />`;
-          html += `<text x="${pad.l + 196}" y="19" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="10" font-weight="600">p = 37.5% Spike: +820,701% (Isolated Layer 16 Removal)</text>`;
+      function renderP1NormChart(mode) {
+        const descEl = document.getElementById('p1-norm-desc');
+        if (mode === 'base') {
+          descEl.textContent = 'Unpruned Pythia-2.8B (step143000, PPL 7.53): residual stream input norm grows smoothly from 73.0 at Layer 12 to 230.1 at Layer 30, with a normal 62.3 update norm at Layer 30.';
+        } else if (mode === 'p375') {
+          descEl.textContent = 'One-Shot BI at p = 0.375 (PPL 54,412; +722,710%): dropping Layer 16 and Layers 19–29 feeds h₁₈ directly into retained Layer 30 at half its expected scale (110.1 vs. 230.1, −52%), triggering a 4.24× residual update shock (264.5 vs. 62.3).';
+        } else {
+          descEl.textContent = 'One-Shot BI at p = 0.500 (PPL 665.14; 82× lower than p = 0.375): dropping four more layers (Layers 15–30) removes the destabilized Layer 30 interface, eliminating the catastrophic update shock.';
         }
+
+        const svg = document.getElementById('p1-norm-svg');
+        const tooltip = document.getElementById('p1-norm-tooltip');
+        const pad = { l: 54, r: 22, t: 22, b: 36 };
+        const w = 680 - pad.l - pad.r;
+        const h = 200 - pad.t - pad.b;
+        const xOf = (l) => pad.l + ((l - 12) / 19) * w;
+        const yOf = (v) => pad.t + h - (v / 290) * h;
+
+        let html = '';
+        [0, 100, 200, 280].forEach(val => {
+          const gy = yOf(val);
+          html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,3" />`;
+          html += `<text x="${pad.l - 8}" y="${gy + 3.5}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="9">${val}</text>`;
+        });
+        [12, 14, 16, 18, 20, 22, 24, 26, 28, 30].forEach(l => {
+          html += `<text x="${xOf(l)}" y="${pad.t + h + 16}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">L${l}</text>`;
+        });
+        html += `<text x="14" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9" transform="rotate(-90 14 ${pad.t + h / 2})">Update ℓ₂ Norm</text>`;
+
+        // Always draw faint baseline reference
+        const basePts = p28Norms.map(d => `${xOf(d.l)},${yOf(d.bUpd)}`).join(' ');
+        html += `<polyline points="${basePts}" fill="none" stroke="#38BDF8" stroke-width="${mode === 'base' ? '2.5' : '1.5'}" stroke-opacity="${mode === 'base' ? '1' : '0.45'}" stroke-dasharray="${mode === 'base' ? 'none' : '4,3'}" />`;
+
+        const keyUpd = mode === 'base' ? 'bUpd' : (mode === 'p375' ? 'p375Upd' : 'p500Upd');
+        const keyIn = mode === 'base' ? 'bIn' : (mode === 'p375' ? 'p375In' : 'p500In');
+        const activeCol = mode === 'base' ? '#38BDF8' : (mode === 'p375' ? '#FB7185' : '#34D399');
+
+        const activePts = p28Norms.filter(d => d[keyUpd] !== null);
+        if (mode !== 'base') {
+          html += `<polyline points="${activePts.map(d => `${xOf(d.l)},${yOf(d[keyUpd])}`).join(' ')}" fill="none" stroke="${activeCol}" stroke-width="2.5" />`;
+        }
+
+        if (mode === 'p375') {
+          const sx = xOf(30), sy = yOf(264.47);
+          html += `<circle cx="${sx}" cy="${sy}" r="11" fill="none" stroke="#FB7185" stroke-width="1.5" stroke-opacity="0.7" />`;
+          html += `<rect x="${sx - 186}" y="${sy - 11}" width="170" height="20" rx="6" fill="rgba(251,113,133,0.16)" stroke="rgba(251,113,133,0.45)" />`;
+          html += `<text x="${sx - 101}" y="${sy + 2.5}" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="9" font-weight="600">L30 Shock: 264.5 (4.24×)</text>`;
+        }
+
+        activePts.forEach(d => {
+          const cx = xOf(d.l), cy = yOf(d[keyUpd]);
+          html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-layer="Layer ${d.l}" data-in="${d[keyIn].toFixed(1)}" data-upd="${d[keyUpd].toFixed(1)}" data-bin="${d.bIn.toFixed(1)}" data-bupd="${d.bUpd.toFixed(1)}">
+            <circle cx="${cx}" cy="${cy}" r="10" fill="transparent" />
+            <circle cx="${cx}" cy="${cy}" r="4.2" fill="#0B0E17" stroke="${activeCol}" stroke-width="2.2" />
+          </g>`;
+        });
 
         svg.innerHTML = html;
         tooltip.classList.add('hidden');
-        bindPointTooltip(svg, 'g[data-regime]', tooltip, (c) => `
-          <div class="text-amber-300 font-semibold mb-1">Pythia-${modelKey} • ${c.getAttribute('data-regime')}</div>
-          <div>Pruning Ratio: p = ${c.getAttribute('data-ratio')}%</div>
-          <div>Base → Pruned PPL: ${c.getAttribute('data-base')} → ${c.getAttribute('data-raw')}</div>
-          <div class="text-white font-semibold mt-0.5">ΔPPL: +${Number(c.getAttribute('data-dppl')).toLocaleString()}%</div>
+        bindPointTooltip(svg, 'g[data-layer]', tooltip, (c) => `
+          <div class="text-amber-300 font-semibold">${c.getAttribute('data-layer')}</div>
+          <div>Input ℓ₂: <strong class="text-white">${c.getAttribute('data-in')}</strong> <span class="text-slate-400">(base ${c.getAttribute('data-bin')})</span></div>
+          <div>Update ℓ₂: <strong class="text-white">${c.getAttribute('data-upd')}</strong> <span class="text-slate-400">(base ${c.getAttribute('data-bupd')})</span></div>
         `);
       }
 
-      document.querySelectorAll('.pythia-model-btn').forEach(btn => {
+      document.querySelectorAll('.p1-norm-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-          document.querySelectorAll('.pythia-model-btn').forEach(b => {
+          document.querySelectorAll('.p1-norm-btn').forEach(b => {
             b.setAttribute('aria-pressed', 'false');
-            b.className = 'pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-medium glass-btn text-left flex flex-col gap-0.5';
+            b.className = 'p1-norm-btn px-2.5 py-2 rounded-xl text-[11px] font-mono font-medium glass-btn text-center';
           });
           this.setAttribute('aria-pressed', 'true');
-          this.className = 'pythia-model-btn px-3 py-2.5 rounded-xl text-xs font-mono font-semibold glass-btn-active text-left flex flex-col gap-0.5';
-          renderPythiaChart(this.getAttribute('data-pythia-model'));
+          this.className = 'p1-norm-btn px-2.5 py-2 rounded-xl text-[11px] font-mono font-semibold glass-btn-active text-center';
+          renderP1NormChart(this.getAttribute('data-p1-norm'));
         });
       });
 
-      function renderOlmoChart() {
-        const svg = document.getElementById('p1-fig2-svg');
-        const tooltip = document.getElementById('p1-fig2-tooltip');
-        const pad = { l: 74, r: 44, t: 38, b: 60 };
-        const w = 720 - pad.l - pad.r;
-        const h = 375 - pad.t - pad.b;
-
-        const checkpoints = [
-          { label: '1×', tokens: '23B', base: 15.70, p125: 16.4, p250: 55.3, p375: 144, p500: 365 },
-          { label: '2×', tokens: '48B', base: 13.09, p125: 16.8, p250: 59.4, p375: 152, p500: 569 },
-          { label: '4×', tokens: '96B', base: 11.63, p125: 17.5, p250: 57.7, p375: 146, p500: 600 },
-          { label: '8×', tokens: '192B', base: 10.78, p125: 18.2, p250: 51.7, p375: 146, p500: 608 },
-          { label: '16×', tokens: '384B', base: 10.29, p125: 16.0, p250: 57.1, p375: 180, p500: 680 },
-          { label: '32×', tokens: '767B', base: 9.93, p125: 16.9, p250: 65.7, p375: 191, p500: 895 },
-          { label: '64×', tokens: '1.54T', base: 9.50, p125: 21.6, p250: 83.1, p375: 223, p500: 1881 },
-          { label: '128× Pre', tokens: '3.00T', base: 8.90, p125: 64.0, p250: 113, p375: 779, p500: 5961 },
-          { label: '128× End', tokens: '3.05T', base: 8.59, p125: 69.5, p250: 123, p375: 846, p500: 7160 }
-        ];
-
-        const minLog = 1.0, maxLog = 4.05;
-        // True log2 spacing for 1x..128x Pre (indices 0..7 across 86% of plot width), then axis break // before 128x End (post-anneal 3.05T)
-        const mainW = w * 0.86;
-        const xOf = (i) => i <= 7 ? (pad.l + (i / 7) * mainW) : (pad.l + w);
-        const yOf = (val) => pad.t + h - ((Math.log10(val) - minLog) / (maxLog - minLog)) * h;
-
-        let html = '';
-        const x4 = xOf(2), x32 = xOf(5), x64 = xOf(6), xPre = xOf(7), xEnd = xOf(8);
-        html += `<rect x="${x4}" y="${pad.t}" width="${x32 - x4}" height="${h}" fill="rgba(52,211,153,0.08)" rx="8" />`;
-        html += `<rect x="${x64}" y="${pad.t}" width="${xEnd - x64}" height="${h}" fill="rgba(251,113,133,0.09)" rx="8" />`;
-        // Visual axis break (//) between 128x Pre (3.00T) and post-anneal 128x End (3.05T)
-        const bx = (xPre + xEnd) * 0.5;
-        html += `<line x1="${bx}" y1="${pad.t}" x2="${bx}" y2="${pad.t + h}" stroke="rgba(255,255,255,0.16)" stroke-dasharray="2,4" />`;
-        html += `<text x="${bx}" y="${pad.t + h + 20}" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono" font-size="9.5" font-weight="700">//</text>`;
-        html += `<text x="${bx}" y="${pad.t + h + 34}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="7.5">anneal</text>`;
-
-        [10, 100, 1000, 10000].forEach(val => {
-          const gy = yOf(val);
-          html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,4" />`;
-          html += `<text x="${pad.l - 10}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">+${val.toLocaleString()}%</text>`;
-        });
-
-        checkpoints.forEach((cp, i) => {
-          const gx = xOf(i);
-          html += `<text x="${gx}" y="${pad.t + h + 20}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9.5">${cp.label}</text>`;
-          html += `<text x="${gx}" y="${pad.t + h + 34}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">${cp.tokens}</text>`;
-        });
-
-        html += `<text x="${pad.l + w / 2}" y="${pad.t + h + 52}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Chinchilla Token Density (α, log₂ schedule)</text>`;
-        html += `<text x="16" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 16 ${pad.t + h / 2})">ΔPPL (%, log₁₀)</text>`;
-
-        const series = [
-          { key: 'p125', name: 'p = 12.5% (2/16L)', color: '#34D399' },
-          { key: 'p250', name: 'p = 25.0% (4/16L)', color: '#38BDF8' },
-          { key: 'p375', name: 'p = 37.5% (6/16L)', color: '#FBBF24' },
-          { key: 'p500', name: 'p = 50.0% (8/16L)', color: '#FB7185' }
-        ];
-        series.forEach(s => {
-          const prePts = checkpoints.slice(0, 8).map((cp, i) => `${xOf(i)},${yOf(cp[s.key])}`).join(' ');
-          html += `<polyline points="${prePts}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" />`;
-          html += `<line x1="${xOf(7)}" y1="${yOf(checkpoints[7][s.key])}" x2="${xOf(8)}" y2="${yOf(checkpoints[8][s.key])}" stroke="${s.color}" stroke-width="2.2" stroke-dasharray="4,4" />`;
-          checkpoints.forEach((cp, i) => {
-            const cx = xOf(i), cy = yOf(cp[s.key]);
-            html += `<g tabindex="0" role="graphics-symbol" aria-label="OLMo-1B ${cp.label} ${s.name}: +${cp[s.key]}% delta PPL" class="svg-pt-group cursor-pointer" data-series="${s.name}" data-cp="${cp.label} (${cp.tokens})" data-base="${cp.base}" data-val="${cp[s.key]}">
-              <circle cx="${cx}" cy="${cy}" r="14" fill="transparent" />
-              <circle cx="${cx}" cy="${cy}" r="9.5" fill="${s.color}" class="svg-pt-halo" />
-              <circle cx="${cx}" cy="${cy}" r="5" fill="#0B0E17" stroke="${s.color}" stroke-width="2.4" />
-            </g>`;
-          });
-        });
-
-        const midFlat = (x4 + x32) / 2;
-        const cliffX = Math.min(pad.l + w - 152, ((x64 + xEnd) / 2) - 74);
-        html += `<rect x="${midFlat - 92}" y="6" width="184" height="22" rx="7" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />`;
-        html += `<text x="${midFlat}" y="20.5" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Metastable Plateau (4×–32×)</text>`;
-        html += `<rect x="${cliffX}" y="6" width="148" height="22" rx="7" fill="rgba(251,113,133,0.15)" stroke="rgba(251,113,133,0.45)" />`;
-        html += `<text x="${cliffX + 74}" y="20.5" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="9.5" font-weight="600">Saturation Cliff (128×)</text>`;
-
-        svg.innerHTML = html;
-        bindPointTooltip(svg, 'g[data-series]', tooltip, (c) => `
-          <div class="text-sky-300 font-semibold mb-1">OLMo-1B • ${c.getAttribute('data-cp')}</div>
-          <div>${c.getAttribute('data-series')}</div>
-          <div>Base PPL: ${c.getAttribute('data-base')}</div>
-          <div class="text-white font-semibold mt-0.5">ΔPPL: +${Number(c.getAttribute('data-val')).toLocaleString()}%</div>
-        `);
-      }
-
-      const pythia410mStrata = [
-        { alphaNum: 0.25, badge: '0.25× (Step 1k)', meanBi: '0.2000', rho10: '8.33%', rho15: '50.00%', rho20: '75.00%', rho25: '75.00%', rhoSub: '12 / 24 layers ≤ 0.15 BI', dropped: [20, 21, 18, 19, 22, 23], note: 'At 0.25× density, all 6 excised layers reside cleanly in the deep refinement tail [18–23], leaving early feature extraction untouched.' },
-        { alphaNum: 1.0, badge: '1.0× (Step 3k)', meanBi: '0.2281', rho10: '0.00%', rho15: '20.83%', rho20: '62.50%', rho25: '79.17%', rhoSub: '5 / 24 layers ≤ 0.15 BI', dropped: [20, 21, 18, 23, 22, 19], note: 'At compute-optimal 1.0×, ρ₀.₁₀ hits 0.00% while 5 layers remain below 0.15 BI—still concentrated in deep strata [18–23].' },
-        { alphaNum: 2.0, badge: '2.0× (Step 6k)', meanBi: '0.2413', rho10: '0.00%', rho15: '4.17%', rho20: '45.83%', rho25: '79.17%', rhoSub: '1 / 24 layers ≤ 0.15 BI', dropped: [20, 21, 22, 18, 19, 14], note: 'At 2.0×, Layer 23 becomes specialized and exits the drop set, pulling greedy pruning inward into mid-network Layer 14.' },
-        { alphaNum: 4.0, badge: '4.0× (Step 12k)', meanBi: '0.2430', rho10: '0.00%', rho15: '0.00%', rho20: '45.83%', rho25: '83.33%', rhoSub: '0 / 24 layers ≤ 0.15 BI', dropped: [20, 21, 22, 18, 19, 14], note: 'By 4.0× density, ρ₀.₁₅ reaches 0.00%—zero low-influence layers remain below the 0.15 threshold.' },
-        { alphaNum: 50.0, badge: '50.0× (Step 143k)', meanBi: '0.3820', rho10: '0.00%', rho15: '0.00%', rho20: '0.00%', rho25: '0.00%', rhoSub: '0 / 24 layers even ≤ 0.25 BI!', dropped: [2, 12, 4, 9, 6, 14], note: 'At terminal 50× saturation (300B tokens), Layer 23 reaches BI = 0.7004 and ρ₀.₂₅ hits 0.00%, forcing greedy pruning into early/mid extractors [2, 12, 4, 9, 6, 14].' }
-      ];
-
-      // Render static 4-scale Redundancy chart ONCE, update only indicator line on slider change
-      let rhoXAlphaFn = null;
-      function initRhoChartOnce() {
-        const rhoSvg = document.getElementById('p1-fig3-rho-svg');
-        const rhoTip = document.getElementById('p1-rho-tooltip');
-        const rPad = { l: 58, r: 24, t: 14, b: 44 };
-        const rw = 680 - rPad.l - rPad.r;
-        const rh = 235 - rPad.t - rPad.b;
-        const xAlpha = (a) => rPad.l + ((Math.log10(a) - Math.log10(0.25)) / (Math.log10(50) - Math.log10(0.25))) * rw;
-        const yRho = (r) => rPad.t + rh - (r / 0.75) * rh;
-        rhoXAlphaFn = xAlpha;
-
-        let rHtml = `<line id="p1-rho-indicator" x1="${xAlpha(0.25)}" y1="${rPad.t}" x2="${xAlpha(0.25)}" y2="${rPad.t + rh}" stroke="rgba(251,191,36,0.65)" stroke-width="1.5" stroke-dasharray="4,3" />`;
-        [0.0, 0.25, 0.50, 0.75].forEach(rv => {
-          const gy = yRho(rv);
-          rHtml += `<line x1="${rPad.l}" y1="${gy}" x2="${rPad.l + rw}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,3" />`;
-          rHtml += `<text x="${rPad.l - 8}" y="${gy + 3.5}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5">${(rv * 100).toFixed(0)}%</text>`;
-        });
-        [0.25, 1.0, 2.0, 6.0, 12.0, 50.0].forEach(av => {
-          rHtml += `<text x="${xAlpha(av)}" y="${rPad.t + rh + 18}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9.5">${av}×</text>`;
-        });
-        rHtml += `<text x="${rPad.l + rw / 2}" y="${rPad.t + rh + 37}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5">Token Density (α, log₁₀)</text>`;
-        rHtml += `<text x="14" y="${rPad.t + rh / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5" transform="rotate(-90 14 ${rPad.t + rh / 2})">Redundancy ρ₀.₁₅</text>`;
-
-        const rhoSeries = [
-          { name: 'Pythia-410M', col: '#34D399', pts: [[0.25, 0.5000], [1.0, 0.2083], [2.0, 0.0417], [4.0, 0.0000], [50.0, 0.0000]] },
-          { name: 'Pythia-1.4B', col: '#38BDF8', pts: [[0.25, 0.5000], [0.5, 0.2917], [1.0, 0.2917], [2.0, 0.2917], [4.0, 0.2917], [12.0, 0.0000]] },
-          { name: 'Pythia-2.8B', col: '#FBBF24', pts: [[0.25, 0.5312], [0.5, 0.5312], [1.0, 0.5625], [2.0, 0.5625], [4.0, 0.3438], [6.0, 0.2500]] },
-          { name: 'Pythia-6.9B', col: '#FB7185', pts: [[0.25, 0.6875], [0.5, 0.6250], [1.0, 0.6250], [2.0, 0.5312], [2.3, 0.5312]] }
-        ];
-        rhoSeries.forEach(s => {
-          const poly = s.pts.map(([a, r]) => `${xAlpha(a)},${yRho(r)}`).join(' ');
-          rHtml += `<polyline points="${poly}" fill="none" stroke="${s.col}" stroke-width="2.4" />`;
-          s.pts.forEach(([a, r]) => {
-            const cx = xAlpha(a), cy = yRho(r);
-            rHtml += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-rname="${s.name}" data-ra="${a}" data-rv="${(r * 100).toFixed(2)}">
-              <circle cx="${cx}" cy="${cy}" r="14" fill="transparent" />
-              <circle cx="${cx}" cy="${cy}" r="8.5" fill="${s.col}" class="svg-pt-halo" />
-              <circle cx="${cx}" cy="${cy}" r="4.2" fill="#0B0E17" stroke="${s.col}" stroke-width="2.2" />
-            </g>`;
-          });
-        });
-        rhoSvg.innerHTML = rHtml;
-        bindPointTooltip(rhoSvg, 'g[data-rname]', rhoTip, (c) => `
-          <div class="text-white font-semibold">${c.getAttribute('data-rname')} • α = ${c.getAttribute('data-ra')}×</div>
-          <div class="text-emerald-300">ρ₀.₁₅ = ${c.getAttribute('data-rv')}%</div>
-        `);
-      }
-
-      function renderPythiaStrata(idx) {
-        const st = pythia410mStrata[idx];
-        const sliderEl = document.getElementById('p1-alpha-slider');
-        if (sliderEl) {
-          const pct = (idx / 4) * 100;
-          sliderEl.style.background = `linear-gradient(90deg, rgba(251,191,36,0.75) 0%, rgba(251,113,133,0.85) ${pct}%, rgba(255,255,255,0.12) ${pct}%)`;
-        }
-        document.getElementById('p1-alpha-badge').textContent = st.badge;
-        document.getElementById('p1-bi-mean-val').textContent = st.meanBi;
-        document.getElementById('p1-rho-val').textContent = st.rho15;
-        document.getElementById('p1-rho-sub').textContent = st.rhoSub;
-        document.getElementById('p1-rho-10').textContent = st.rho10;
-        document.getElementById('p1-rho-15').textContent = st.rho15;
-        document.getElementById('p1-rho-20').textContent = st.rho20;
-        document.getElementById('p1-rho-25').textContent = st.rho25;
-        document.getElementById('p1-dropped-indices').textContent = `Dropped at p = 0.25: [${st.dropped.join(', ')}]`;
-        document.getElementById('p1-strata-explanation').textContent = st.note;
-
-        const svg = document.getElementById('p1-strata-map-svg');
-        const pad = { l: 24, r: 24 };
+      function renderP1UShapeChart() {
+        const svg = document.getElementById('p1-ushape-svg');
+        const tooltip = document.getElementById('p1-ushape-tooltip');
+        const pad = { l: 54, r: 22, t: 16, b: 42 };
         const w = 680 - pad.l - pad.r;
-        const cellW = w / 24;
+        const h = 220 - pad.t - pad.b;
+
+        const minLogX = Math.log10(0.22), maxLogX = Math.log10(420);
+        const minLogY = Math.log10(13), maxLogY = Math.log10(105);
+        const xOf = (a) => pad.l + ((Math.log10(a) - minLogX) / (maxLogX - minLogX)) * w;
+        const yOf = (p) => pad.t + h - ((Math.log10(p) - minLogY) / (maxLogY - minLogY)) * h;
+
+        const curves = [
+          { name: 'Pythia-410M (p=0.125)', col: '#34D399', optIdx: 5, pts: [[0.35, 51.52], [1.04, 22.19], [2.08, 18.46], [4.16, 16.82], [8.32, 15.94], [16.65, 15.84], [33.30, 16.20], [49.60, 20.89]] },
+          { name: 'Pythia-1.4B (p=0.250)', col: '#38BDF8', optIdx: 3, pts: [[0.26, 21.92], [0.52, 18.63], [1.04, 18.03], [2.00, 17.25], [3.99, 17.41], [7.98, 19.81], [12.41, 24.87]] },
+          { name: 'OLMo-1B (p=0.375)', col: '#FBBF24', optIdx: 3, pts: [[1.07, 43.88], [2.24, 40.77], [4.47, 35.18], [8.85, 28.81], [17.83, 29.78], [35.72, 33.32], [71.53, 29.50], [139.70, 39.39], [142.03, 38.48]] },
+          { name: 'SmolLM2-1.7B (p=0.375)', col: '#FB7185', optIdx: 5, pts: [[8.14, 36.98], [32.55, 53.23], [65.10, 39.42], [130.20, 40.14], [179.03, 35.69], [309.23, 32.82], [341.46, 82.88]] }
+        ];
+
         let html = '';
+        [15, 20, 30, 50, 80].forEach(val => {
+          const gy = yOf(val);
+          html += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + w}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,3" />`;
+          html += `<text x="${pad.l - 8}" y="${gy + 3.5}" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="9">${val}</text>`;
+        });
+        [1, 10, 100].forEach(av => {
+          const gx = xOf(av);
+          html += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + h}" stroke="rgba(255,255,255,0.05)" />`;
+          html += `<text x="${gx}" y="${pad.t + h + 16}" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="9">${av}×</text>`;
+        });
+        html += `<text x="${pad.l + w / 2}" y="${pad.t + h + 35}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5">Chinchilla Token Density α (1× = compute-optimal, log₁₀)</text>`;
+        html += `<text x="14" y="${pad.t + h / 2}" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9" transform="rotate(-90 14 ${pad.t + h / 2})">Absolute SLEB PPL</text>`;
 
-        const z1End = pad.l + 8 * cellW - 3;
-        const z2Start = pad.l + 8 * cellW + 3;
-        const z2End = pad.l + 17 * cellW - 3;
-        const z3Start = pad.l + 17 * cellW + 3;
-        const z3End = pad.l + 24 * cellW;
-        html += `<line x1="${pad.l}" y1="22" x2="${z1End}" y2="22" stroke="rgba(56,189,248,0.5)" stroke-width="1.5" />`;
-        html += `<text x="${(pad.l + z1End) / 2}" y="14" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono" font-size="9.5">Early Extractors (L0–7)</text>`;
-        html += `<line x1="${z2Start}" y1="22" x2="${z2End}" y2="22" stroke="rgba(251,191,36,0.5)" stroke-width="1.5" />`;
-        html += `<text x="${(z2Start + z2End) / 2}" y="14" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono" font-size="9.5">Intermediate (L8–16)</text>`;
-        html += `<line x1="${z3Start}" y1="22" x2="${z3End}" y2="22" stroke="rgba(52,211,153,0.5)" stroke-width="1.5" />`;
-        html += `<text x="${(z3Start + z3End) / 2}" y="14" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="9.5">Deep Tail (L17–23)</text>`;
+        curves.forEach(c => {
+          const poly = c.pts.map(([a, p]) => `${xOf(a)},${yOf(p)}`).join(' ');
+          html += `<polyline points="${poly}" fill="none" stroke="${c.col}" stroke-width="2.2" />`;
+          c.pts.forEach(([a, p], idx) => {
+            const cx = xOf(a), cy = yOf(p);
+            const isOpt = idx === c.optIdx;
+            html += `<g tabindex="0" class="svg-pt-group cursor-pointer" data-cname="${c.name}" data-ca="${a}" data-cp="${p.toFixed(2)}" data-opt="${isOpt ? '1' : '0'}">
+              <circle cx="${cx}" cy="${cy}" r="10" fill="transparent" />
+              ${isOpt ? `<circle cx="${cx}" cy="${cy}" r="7.5" fill="rgba(251,191,36,0.22)" stroke="#FDE68A" stroke-width="1.5" />` : ''}
+              <circle cx="${cx}" cy="${cy}" r="${isOpt ? '4.2' : '3.4'}" fill="${isOpt ? '#FDE68A' : '#0B0E17'}" stroke="${c.col}" stroke-width="2" />
+            </g>`;
+          });
+        });
 
-        for (let l = 0; l < 24; l++) {
-          const x = pad.l + l * cellW + 2;
-          const bw = cellW - 4;
-          const rank = st.dropped.indexOf(l);
-          const isDrop = rank !== -1;
-          html += `<rect x="${x}" y="38" width="${bw}" height="68" rx="6" fill="${isDrop ? 'rgba(251,113,133,0.85)' : 'rgba(255,255,255,0.08)'}" stroke="${isDrop ? '#FFE4E6' : 'rgba(255,255,255,0.16)'}" stroke-width="${isDrop ? '1.5' : '1'}" />`;
-          if (isDrop) html += `<text x="${x + bw / 2}" y="76" text-anchor="middle" fill="#090A0F" font-family="JetBrains Mono" font-size="9.5" font-weight="700">#${rank + 1}</text>`;
-          html += `<text x="${x + bw / 2}" y="124" text-anchor="middle" fill="${isDrop ? '#FDA4AF' : '#94A3B8'}" font-family="JetBrains Mono" font-size="9.5" font-weight="${isDrop ? '700' : '400'}">${l}</text>`;
-        }
-        html += `<text x="340" y="150" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="9.5">Coral cells (#1–#6) = exact ascending BI excision order at p = 0.25 (Table 3)</text>`;
         svg.innerHTML = html;
-
-        const ind = document.getElementById('p1-rho-indicator');
-        if (ind && rhoXAlphaFn) {
-          const nx = rhoXAlphaFn(st.alphaNum);
-          ind.setAttribute('x1', nx);
-          ind.setAttribute('x2', nx);
-        }
+        bindPointTooltip(svg, 'g[data-cname]', tooltip, (c) => `
+          <div class="text-white font-semibold">${c.getAttribute('data-cname')}</div>
+          <div>α = ${c.getAttribute('data-ca')}× Chinchilla ${c.getAttribute('data-opt') === '1' ? '<span class="text-amber-300 font-semibold">★ Optimal α*(p)</span>' : ''}</div>
+          <div class="text-emerald-300">Absolute SLEB PPL: ${c.getAttribute('data-cp')}</div>
+        `);
       }
-
-      document.getElementById('p1-alpha-slider').addEventListener('input', function() {
-        renderPythiaStrata(Number(this.value));
-      });
 
       // =====================================================================
       // PAPER 02 CHARTS (EXACT TABLES 1, 2, 3, 5, 6 + AXIS TITLES)
@@ -3619,10 +3713,10 @@
         createParticles();
         resizeHeroCanvas();
         startHeroLoop();
-        renderPythiaChart('410M');
-        renderOlmoChart();
-        initRhoChartOnce();
-        renderPythiaStrata(0);
+        renderP1CooldownChart('smollm2');
+        renderP1OutlierChart();
+        renderP1NormChart('p375');
+        renderP1UShapeChart();
         renderPaper2Charts();
         initP3FlowAnim();
         updateP3RouterView();

@@ -1233,50 +1233,228 @@
        * they are selected directly from the real shattered viewport shards, which first explode
        * outward and then gravitate back toward the Hero Shard's perimeter!
        */
-      function generateFractureMesh(visW, visH, seed) {
+      function getContentWorldRect(visW, visH) {
+        const cardEl = document.getElementById('chapter-card');
+        const W = Math.max(window.innerWidth, 1);
+        const H = Math.max(window.innerHeight, 1);
+        if (cardEl) {
+          const r = cardEl.getBoundingClientRect();
+          if (r.width > 40 && r.height > 40) {
+            return {
+              minX: (r.left / W - 0.5) * visW,
+              maxX: (r.right / W - 0.5) * visW,
+              minY: (0.5 - r.bottom / H) * visH,
+              maxY: (0.5 - r.top / H) * visH
+            };
+          }
+        }
+        if (isMobileViewport()) {
+          return { minX: -visW * 0.46, maxX: visW * 0.46, minY: -visH * 0.44, maxY: -visH * 0.04 };
+        }
+        return { minX: -visW * 0.46, maxX: visW * 0.02, minY: -visH * 0.36, maxY: visH * 0.36 };
+      }
+
+      function distToRect(x, y, rect) {
+        const dx = Math.max(rect.minX - x, 0, x - rect.maxX);
+        const dy = Math.max(rect.minY - y, 0, y - rect.maxY);
+        return Math.hypot(dx, dy);
+      }
+
+      function isInsideRect(x, y, rect) {
+        return x >= rect.minX && x <= rect.maxX && y >= rect.minY && y <= rect.maxY;
+      }
+
+      function pushOutsideRect(pt, rect, margin = 0.03) {
+        if (!isInsideRect(pt.x, pt.y, rect)) return;
+        const dLeft = Math.abs(pt.x - rect.minX);
+        const dRight = Math.abs(rect.maxX - pt.x);
+        const dBottom = Math.abs(pt.y - rect.minY);
+        const dTop = Math.abs(rect.maxY - pt.y);
+        const m = Math.min(dLeft, dRight, dBottom, dTop);
+        if (m === dLeft) pt.x = rect.minX - margin;
+        else if (m === dRight) pt.x = rect.maxX + margin;
+        else if (m === dBottom) pt.y = rect.minY - margin;
+        else pt.y = rect.maxY + margin;
+      }
+
+      // Approximate mass-weighted collision resolution using only the 3 closest shards per shard
+      function resolve3NNCollisions(items, bounds, excludedRects, iterations, stiffness = 0.65) {
+        const n = items.length;
+        if (n < 2) return;
+        for (let iter = 0; iter < iterations; iter++) {
+          let maxPen = 0;
+          for (let i = 0; i < n; i++) {
+            const a = items[i];
+            let n1 = -1, n2 = -1, n3 = -1;
+            let d1 = Infinity, d2 = Infinity, d3 = Infinity;
+            for (let j = 0; j < n; j++) {
+              if (i === j) continue;
+              const b = items[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < d1) { d3 = d2; n3 = n2; d2 = d1; n2 = n1; d1 = dSq; n1 = j; }
+              else if (dSq < d2) { d3 = d2; n3 = n2; d2 = dSq; n2 = j; }
+              else if (dSq < d3) { d3 = dSq; n3 = j; }
+            }
+            const neighbors = [n1, n2, n3];
+            for (let k = 0; k < 3; k++) {
+              const j = neighbors[k];
+              if (j < 0) continue;
+              const b = items[j];
+              let dx = a.x - b.x;
+              let dy = a.y - b.y;
+              let dist = Math.hypot(dx, dy);
+              const minDist = (a.radius + b.radius) * 1.06;
+              if (dist < minDist) {
+                if (dist < 1e-4) {
+                  const ang = ((i * 7 + j * 13 + iter) % 31) * 0.2026;
+                  dx = Math.cos(ang);
+                  dy = Math.sin(ang);
+                  dist = 1;
+                } else {
+                  dx /= dist;
+                  dy /= dist;
+                }
+                const pen = minDist - dist;
+                if (pen > maxPen) maxPen = pen;
+                const invA = 1 / a.mass;
+                const invB = 1 / b.mass;
+                const invSum = invA + invB;
+                const pushA = pen * (invA / invSum) * stiffness;
+                const pushB = pen * (invB / invSum) * stiffness;
+                a.x += dx * pushA;
+                a.y += dy * pushA;
+                b.x -= dx * pushB;
+                b.y -= dy * pushB;
+              }
+            }
+          }
+          for (let i = 0; i < n; i++) {
+            const it = items[i];
+            for (let r = 0; r < excludedRects.length; r++) {
+              pushOutsideRect(it, excludedRects[r], 0.03);
+            }
+            it.x = Math.max(bounds.minX, Math.min(bounds.maxX, it.x));
+            it.y = Math.max(bounds.minY, Math.min(bounds.maxY, it.y));
+          }
+          if (maxPen < 0.004) break;
+        }
+      }
+
+      function generateFractureMesh(visW, visH, seed, targetHasShard = true) {
         const rand = mulberry32(seed);
         const halfW = visW * 0.5;
         const halfH = visH * 0.5;
         const mobile = isMobileViewport();
 
-        // Impact epicenter
-        const ix = mobile ? (rand() - 0.5) * visW * 0.14 : visW * (0.16 + (rand() - 0.5) * 0.06);
-        const iy = mobile ? visH * 0.14 : (rand() - 0.5) * visH * 0.14;
+        const ix = mobile ? (rand() - 0.5) * visW * 0.24 : (rand() - 0.35) * visW * 0.36;
+        const iy = mobile ? visH * (0.08 + rand() * 0.14) : (rand() - 0.5) * visH * 0.26;
 
-        // Hero Shard placement:
-        // Desktop -> strictly right side anchored to max-w-[1480px] container (no 21:9 ultrawide stretch or drift!)
-        // Mobile -> top visual slot (Visual first, Content below, matching screenshot 2)
         const wrapWorldW = visW * (Math.min(window.innerWidth, 1480) / Math.max(window.innerWidth, 1));
         const heroCenterX = mobile ? 0 : wrapWorldW * 0.245;
         const heroCenterY = mobile ? visH * 0.18 : visH * 0.01;
         const heroScaleX = mobile ? Math.min(visW * 0.38, visH * 0.26) : Math.min(wrapWorldW * 0.215, visH * 0.34);
         const heroScaleY = mobile ? visH * 0.20 : visH * 0.30;
 
-        // Sharp irregular 4/5-gon matching the MS Paint Hero Shard silhouette
-        const baseAngles = [-2.65, -1.25, -0.22, 0.85, 2.02];
-        const heroPoly = ensureCCW(baseAngles.map((ang, idx) => {
-          const a = ang + (rand() - 0.5) * 0.18;
-          const rMul = idx === 0 ? 1.08 : (idx === 2 ? 1.04 : 0.88 + rand() * 0.16);
+        // Randomized irregular 5- or 6-gon Hero Shard silhouette
+        const heroSides = rand() < 0.55 ? 5 : 6;
+        const angleStart = -Math.PI + rand() * (Math.PI * 2 / heroSides);
+        const heroPoly = ensureCCW(Array.from({ length: heroSides }, (_, idx) => {
+          const baseA = angleStart + (idx / heroSides) * Math.PI * 2;
+          const a = baseA + (rand() - 0.5) * 0.26;
+          const rMul = 0.86 + rand() * 0.24;
           return {
             x: heroCenterX + Math.cos(a) * heroScaleX * rMul,
             y: heroCenterY + Math.sin(a) * heroScaleY * rMul
           };
         }));
+        const heroInfo = polyAreaAndCentroid(heroPoly);
 
-        // Watertight concentric + radial Voronoi fracture sites
+        let hMinX = Infinity, hMaxX = -Infinity, hMinY = Infinity, hMaxY = -Infinity;
+        heroPoly.forEach(pt => {
+          if (pt.x < hMinX) hMinX = pt.x;
+          if (pt.x > hMaxX) hMaxX = pt.x;
+          if (pt.y < hMinY) hMinY = pt.y;
+          if (pt.y > hMaxY) hMaxY = pt.y;
+        });
+        const heroRect = { minX: hMinX, maxX: hMaxX, minY: hMinY, maxY: hMaxY };
+        const contentRect = getContentWorldRect(visW, visH);
+        const excludedRects = targetHasShard ? [contentRect, heroRect] : [contentRect];
+
+        // Subdivide heroPoly into 5-8 interlocking Voronoi sub-shards for seamless assembly
+        const pieceCount = 5 + Math.floor(rand() * 4);
+        const heroSites = [];
+        const pAngleOff = rand() * Math.PI * 2;
+        for (let k = 0; k < pieceCount; k++) {
+          const ang = pAngleOff + (k / pieceCount) * Math.PI * 2 + (rand() - 0.5) * 0.45;
+          const rad = (k === 0 && pieceCount >= 6) ? (0.08 + rand() * 0.16) : (0.34 + rand() * 0.40);
+          heroSites.push({
+            x: heroInfo.cx + Math.cos(ang) * heroScaleX * rad,
+            y: heroInfo.cy + Math.sin(ang) * heroScaleY * rad
+          });
+        }
+        const heroPieces = [];
+        for (let i = 0; i < heroSites.length; i++) {
+          let cell = heroPoly.slice();
+          const si = heroSites[i];
+          for (let j = 0; j < heroSites.length; j++) {
+            if (i === j) continue;
+            const sj = heroSites[j];
+            cell = clipPolygonHalfPlane(cell, (si.x + sj.x) * 0.5, (si.y + sj.y) * 0.5, si.x - sj.x, si.y - sj.y);
+            if (cell.length < 3) break;
+          }
+          if (cell.length >= 3) {
+            const clean = ensureCCW(cell);
+            const info = polyAreaAndCentroid(clean);
+            if (info.area > 0.015) {
+              let outX = info.cx - heroInfo.cx;
+              let outY = info.cy - heroInfo.cy;
+              const outLen = Math.hypot(outX, outY) || 1;
+              outX /= outLen;
+              outY /= outLen;
+              if (!mobile && outX < -0.15) {
+                outX = Math.abs(outX) * 0.35 + (rand() - 0.3) * 0.35;
+                outY = (outY >= 0 ? 1 : -1) * (0.75 + rand() * 0.45);
+              }
+              const spread = (mobile ? 1.55 : 2.15) + rand() * 1.45;
+              const startOffset = new THREE.Vector3(
+                outX * spread + (rand() - 0.5) * 0.75,
+                outY * spread + (rand() - 0.5) * 0.75,
+                (rand() < 0.5 ? 1 : -1) * (1.2 + rand() * 1.9)
+              );
+              const startRot = new THREE.Euler(
+                (rand() - 0.5) * 2.6,
+                (rand() - 0.5) * 2.6,
+                (rand() - 0.5) * 2.2
+              );
+              heroPieces.push({
+                poly: clean,
+                ...info,
+                localOffset: new THREE.Vector2(info.cx - heroInfo.cx, info.cy - heroInfo.cy),
+                startOffset,
+                startRot,
+                startScale: 0.52 + rand() * 0.36,
+                delay: rand() * 0.16
+              });
+            }
+          }
+        }
+
+        // Watertight concentric + radial Voronoi fracture sites (guaranteed >= 38 cells)
         const sites = [];
         const rings = [
-          { r: visH * 0.15, count: 6 },
-          { r: visH * 0.34, count: 10 },
-          { r: visH * 0.62, count: 12 },
-          { r: visH * 0.94, count: 10 }
+          { r: visH * (0.13 + rand() * 0.04), count: 6 + Math.floor(rand() * 2) },
+          { r: visH * (0.31 + rand() * 0.06), count: 10 + Math.floor(rand() * 3) },
+          { r: visH * (0.58 + rand() * 0.08), count: 12 + Math.floor(rand() * 4) },
+          { r: visH * (0.90 + rand() * 0.09), count: 10 + Math.floor(rand() * 4) }
         ];
         rings.forEach((ring) => {
           const offset = rand() * Math.PI * 2;
           for (let j = 0; j < ring.count; j++) {
-            const ang = offset + (j / ring.count) * Math.PI * 2 + (rand() - 0.5) * 0.34;
-            const rad = ring.r * (0.82 + rand() * 0.36);
-            const sx = ix + Math.cos(ang) * rad * (visW / visH) * 0.72;
+            const ang = offset + (j / ring.count) * Math.PI * 2 + (rand() - 0.5) * 0.42;
+            const rad = ring.r * (0.76 + rand() * 0.44);
+            const sx = ix + Math.cos(ang) * rad * (visW / visH) * 0.74;
             const sy = iy + Math.sin(ang) * rad;
             sites.push({ x: sx, y: sy });
           }
@@ -1305,9 +1483,9 @@
             const clean = ensureCCW(cell);
             const info = polyAreaAndCentroid(clean);
             if (info.area > 0.03) {
-              // Secondary stress bifurcation on larger pieces
-              if (info.area > (visW * visH) * 0.042 && rand() < 0.7) {
-                const splitAng = Math.atan2(info.cy - iy, info.cx - ix) + (rand() - 0.5) * 0.5;
+              const splitThreshold = (visW * visH) * (0.036 + rand() * 0.014);
+              if (info.area > splitThreshold && rand() < 0.72) {
+                const splitAng = Math.atan2(info.cy - iy, info.cx - ix) + (rand() - 0.5) * 0.85;
                 const nx = -Math.sin(splitAng), ny = Math.cos(splitAng);
                 const pA = ensureCCW(clipPolygonHalfPlane(clean, info.cx, info.cy, nx, ny));
                 const pB = ensureCCW(clipPolygonHalfPlane(clean, info.cx, info.cy, -nx, -ny));
@@ -1324,58 +1502,200 @@
           }
         }
 
-        // Choose ~14-16 real fracture shards closest to the Hero Shard to be GRAVITATED BACK
-        // after initially exploding outward (zero shards ever appear out of nowhere!)
-        const sortedByDist = allShards
-          .map((sh, idx) => ({ sh, idx, dist: Math.hypot(sh.cx - heroCenterX, sh.cy - heroCenterY) }))
-          .sort((a, b) => a.dist - b.dist);
+        // ---------------------------------------------------------------------
+        // DYNAMIC 2D SCREEN WEIGHT MAP (SEQUENTIALLY UPDATED PER PLACED SHARD):
+        // - Weight = 0 strictly inside Content pane & Visualization pane
+        // - Accessible around Content outline; higher weight further into dead space
+        // - Each placed shard updates the weight map: large shards suppress a large
+        //   area around them, small shards suppress a smaller area around them!
+        // ---------------------------------------------------------------------
+        const gridCols = 48;
+        const gridRows = 28;
+        const cellCount = gridCols * gridRows;
+        const viewBounds = {
+          minX: -halfW * 0.95,
+          maxX: halfW * 0.95,
+          minY: -halfH * 0.88,
+          maxY: halfH * 0.86
+        };
+        const cellW = (viewBounds.maxX - viewBounds.minX) / gridCols;
+        const cellH = (viewBounds.maxY - viewBounds.minY) / gridRows;
+        const cellX = new Float32Array(cellCount);
+        const cellY = new Float32Array(cellCount);
+        const cellWts = new Float32Array(cellCount);
 
-        const returnCount = mobile ? 10 : 15;
-        const returnIndices = new Set(sortedByDist.slice(0, returnCount).map(x => x.idx));
+        for (let r = 0; r < gridRows; r++) {
+          const gy = viewBounds.minY + (r + 0.5) * cellH;
+          for (let c = 0; c < gridCols; c++) {
+            const idx = r * gridCols + c;
+            const gx = viewBounds.minX + (c + 0.5) * cellW;
+            cellX[idx] = gx;
+            cellY[idx] = gy;
 
-        // Precompute clean non-overlapping frozen orbit slots around the Hero Shard (strictly in visual zone!)
-        let retSlot = 0;
-        allShards.forEach((sh, idx) => {
-          if (returnIndices.has(idx)) {
-            sh.willReturn = true;
-            const k = retSlot++;
-            // Cluster heavily below & around Hero Shard like screenshot 1
-            const angleBias = (k < returnCount * 0.58)
-              ? (-Math.PI * 0.88 + (k / (returnCount * 0.58)) * Math.PI * 0.92 + (rand() - 0.5) * 0.18)
-              : (-Math.PI * 0.25 + rand() * Math.PI * 1.45);
-            const distX = heroScaleX * (1.02 + rand() * 0.44);
-            const distY = heroScaleY * (0.98 + rand() * 0.36);
-            let tx = heroCenterX + Math.cos(angleBias) * distX;
-            let ty = heroCenterY + Math.sin(angleBias) * distY;
-            if (!mobile) {
-              // Strictly keep all returned shards in the right visual column aligned with wrapWorldW
-              tx = Math.max(wrapWorldW * 0.045, Math.min(wrapWorldW * 0.475, tx));
-              ty = Math.max(-visH * 0.38, Math.min(visH * 0.36, ty));
-            } else {
-              tx = Math.max(-visW * 0.43, Math.min(visW * 0.43, tx));
-              ty = Math.max(-visH * 0.03, Math.min(visH * 0.38, ty));
+            let blocked = false;
+            for (let e = 0; e < excludedRects.length; e++) {
+              if (isInsideRect(gx, gy, excludedRects[e])) { blocked = true; break; }
             }
-            sh.returnPos = new THREE.Vector3(tx, ty, (rand() - 0.35) * 1.5);
-            sh.returnRot = new THREE.Euler(
-              (rand() - 0.5) * 0.9,
-              (rand() - 0.5) * 0.9,
-              (rand() - 0.5) * 1.1
-            );
-            // Normalize scale so huge outer polygons become crisp jewel-like floating splinters
-            const idealArea = mobile ? 0.14 : 0.22;
-            sh.returnScale = Math.min(0.85, Math.max(0.28, Math.sqrt(idealArea / Math.max(sh.area, 0.05))));
-            sh.phase = rand() * Math.PI * 2;
-            sh.driftAmp = 0.035 + rand() * 0.045;
-          } else {
-            sh.willReturn = false;
+            if (blocked) {
+              cellWts[idx] = 0;
+              continue;
+            }
+            const dContent = distToRect(gx, gy, contentRect);
+            const dHero = targetHasShard ? distToRect(gx, gy, heroRect) : Infinity;
+            const dMin = Math.min(dContent, dHero);
+            cellWts[idx] = Math.pow(dMin + 0.14, 1.45);
           }
+        }
+
+        function sampleFromDynamicWeightMap() {
+          let totalW = 0;
+          for (let i = 0; i < cellCount; i++) totalW += cellWts[i];
+          if (totalW <= 1e-6) {
+            // Fallback: pick valid non-excluded spot near viewport margin
+            const pt = { x: (rand() - 0.5) * visW * 0.9, y: (rand() - 0.5) * visH * 0.82 };
+            for (let e = 0; e < excludedRects.length; e++) pushOutsideRect(pt, excludedRects[e], 0.04);
+            return pt;
+          }
+          let target = rand() * totalW;
+          let chosen = cellCount - 1;
+          for (let i = 0; i < cellCount; i++) {
+            target -= cellWts[i];
+            if (target <= 0) { chosen = i; break; }
+          }
+          const pt = {
+            x: cellX[chosen] + (rand() - 0.5) * cellW * 0.84,
+            y: cellY[chosen] + (rand() - 0.5) * cellH * 0.84
+          };
+          for (let e = 0; e < excludedRects.length; e++) {
+            pushOutsideRect(pt, excludedRects[e], 0.03);
+          }
+          pt.x = Math.max(viewBounds.minX, Math.min(viewBounds.maxX, pt.x));
+          pt.y = Math.max(viewBounds.minY, Math.min(viewBounds.maxY, pt.y));
+          return pt;
+        }
+
+        function updateWeightMapAfterPlacement(sx, sy, radius, tier) {
+          // Larger shards lower probability over a larger region; smaller shards over a smaller region
+          const coreR = radius * 1.18;
+          const haloMult = tier === 'large' ? 3.25 : (tier === 'medium' ? 2.65 : 2.05);
+          const haloR = radius * haloMult;
+          const span = Math.max(haloR - coreR, 0.05);
+          for (let i = 0; i < cellCount; i++) {
+            const w = cellWts[i];
+            if (w <= 0) continue;
+            const dx = cellX[i] - sx;
+            const dy = cellY[i] - sy;
+            const dSq = dx * dx + dy * dy;
+            if (dSq >= haloR * haloR) continue;
+            const d = Math.sqrt(dSq);
+            if (d <= coreR) {
+              cellWts[i] = 0;
+            } else {
+              const t = (d - coreR) / span; // 0 at coreR -> 1 at haloR
+              cellWts[i] = w * (t * t);
+            }
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // TIERED SHARD SIZES: 3 large (~20% of visual pane), 7 medium, 15 small
+        // Placed sequentially Large -> Medium -> Small so each updates the weight map!
+        // ---------------------------------------------------------------------
+        const tierPlan = mobile
+          ? [
+              ...Array(2).fill('large'),
+              ...Array(5).fill('medium'),
+              ...Array(10).fill('small')
+            ]
+          : [
+              ...Array(3).fill('large'),
+              ...Array(7).fill('medium'),
+              ...Array(15).fill('small')
+            ];
+
+        // Precompute true circumradius & compactness so we reject razor-thin slivers
+        const scoredIndices = allShards.map((sh, idx) => {
+          let maxR = 0;
+          for (let v = 0; v < sh.poly.length; v++) {
+            const d = Math.hypot(sh.poly[v].x - sh.cx, sh.poly[v].y - sh.cy);
+            if (d > maxR) maxR = d;
+          }
+          sh.rawMaxR = maxR;
+          const eqR = Math.sqrt(Math.max(sh.area, 0.001) / Math.PI);
+          const compactness = maxR / Math.max(eqR, 0.001);
+          return { idx, compactness, tie: rand() };
         });
 
-        const heroInfo = polyAreaAndCentroid(heroPoly);
+        const compactPool = scoredIndices.filter(x => x.compactness <= 1.85).sort((a, b) => a.tie - b.tie);
+        const fallbackPool = scoredIndices.filter(x => x.compactness > 1.85).sort((a, b) => a.compactness - b.compactness);
+        const orderedPool = compactPool.concat(fallbackPool).map(x => x.idx);
+
+        allShards.forEach(sh => { sh.willReturn = false; });
+
+        const returnCount = Math.min(orderedPool.length, tierPlan.length);
+        const refArea = Math.max(heroInfo.area, 0.8);
+        const placedItems = [];
+
+        // Sequential placement: Large -> Medium -> Small, updating the weight map after every single shard
+        for (let k = 0; k < returnCount; k++) {
+          const sh = allShards[orderedPool[k]];
+          const tier = tierPlan[k];
+          sh.willReturn = true;
+          sh.tier = tier;
+
+          let targetArea, mass, shakeAmp;
+          if (tier === 'large') {
+            targetArea = refArea * (0.18 + rand() * 0.045); // ~20% of visualization pane
+            mass = 6.0;
+            shakeAmp = 0.009 + rand() * 0.005;
+          } else if (tier === 'medium') {
+            targetArea = refArea * (0.058 + rand() * 0.030);
+            mass = 2.2;
+            shakeAmp = 0.014 + rand() * 0.007;
+          } else {
+            targetArea = refArea * (0.013 + rand() * 0.016);
+            mass = 0.7;
+            shakeAmp = 0.019 + rand() * 0.010;
+          }
+
+          const scale = Math.min(1.25, Math.max(0.16, Math.sqrt(targetArea / Math.max(sh.area, 0.025))));
+          const radius = (sh.rawMaxR * scale + 0.04) * 1.12;
+          const sample = sampleFromDynamicWeightMap();
+
+          // Immediately inhibit weight map around this shard proportionally to its size
+          updateWeightMapAfterPlacement(sample.x, sample.y, radius, tier);
+
+          const zNorm = k / Math.max(returnCount - 1, 1);
+          const zDepth = -0.48 - zNorm * 2.10;
+
+          sh.returnScale = scale;
+          sh.mass = mass;
+          sh.radius = radius;
+          sh.returnRot = new THREE.Euler(
+            (rand() - 0.5) * 0.42,
+            (rand() - 0.5) * 0.42,
+            (rand() - 0.5) * Math.PI * 2
+          );
+          sh.phase = rand() * Math.PI * 2;
+          sh.shakeFreq = 19.0 + rand() * 16.0; // rapid temporal-stasis tremor frequency
+          sh.driftAmp = shakeAmp;
+
+          placedItems.push({ sh, x: sample.x, y: sample.y, z: zDepth, radius, mass });
+        }
+
+        // Light 8-pass 3-NN polish (much fewer collisions needed thanks to dynamic weight map!)
+        resolve3NNCollisions(placedItems, viewBounds, excludedRects, 8, 0.65);
+        placedItems.forEach(item => {
+          item.sh.returnPos = new THREE.Vector3(item.x, item.y, item.z);
+        });
+
         return {
           impact: { x: ix, y: iy },
           hero: { poly: heroPoly, ...heroInfo },
-          allShards
+          heroPieces,
+          allShards,
+          viewBounds,
+          excludedRects
         };
       }
 
@@ -1411,6 +1731,7 @@
         varying vec3 vWorldPos;
         uniform vec2 uBoundsMin;
         uniform vec2 uBoundsSize;
+        uniform vec2 uPieceOffset;
         void main() {
           vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
           vViewPos = -mvPosition.xyz;
@@ -1418,7 +1739,7 @@
           vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
           vec2 bCenter = uBoundsMin + uBoundsSize * 0.5;
           float bSide = max(uBoundsSize.x, uBoundsSize.y);
-          vLocalUV = (position.xy - bCenter) / max(bSide, 0.001) + vec2(0.5);
+          vLocalUV = ((position.xy + uPieceOffset) - bCenter) / max(bSide, 0.001) + vec2(0.5);
           gl_Position = projectionMatrix * mvPosition;
         }
       `;
@@ -1429,6 +1750,9 @@
         uniform float uBlend;
         uniform float uTime;
         uniform float uChromaStrength;
+        uniform float uOpacity;
+        uniform float uReveal;
+        uniform float uWeldFlash;
         varying vec3 vNormalView;
         varying vec3 vViewPos;
         varying vec2 vLocalUV;
@@ -1461,8 +1785,11 @@
           vec3 prismCol = mix(vec3(0.0, 0.94, 1.0), vec3(1.0, 0.16, 0.52), prismWave);
           prismCol = mix(prismCol, vec3(0.66, 0.33, 0.97), fresnel * 0.55);
 
-          vec3 col = baseCol * 1.08 + prismCol * (fresnel * 0.72 + edgeDist * 0.07) + vec3(1.0) * (spec * 0.52);
-          gl_FragColor = vec4(col, 0.99);
+          vec3 crystalDark = vec3(0.035, 0.04, 0.075) + prismCol * (fresnel * 0.88 + 0.14) + vec3(1.0) * (spec * 0.72);
+          vec3 fullCol = baseCol * 1.08 + prismCol * (fresnel * 0.72 + edgeDist * 0.07) + vec3(1.0) * (spec * 0.52);
+          vec3 col = mix(crystalDark, fullCol, uReveal);
+          col += mix(prismCol, vec3(1.0), 0.55) * (uWeldFlash * (0.28 + fresnel * 0.55));
+          gl_FragColor = vec4(col, 0.99 * uOpacity);
         }
       `;
 
@@ -1556,9 +1883,9 @@
         group.add(mesh);
 
         const edgesGeo = new THREE.EdgesGeometry(geo, 18);
-        const cyanMat = new THREE.LineBasicMaterial({ color: 0x00F0FF, transparent: true, opacity: isHero ? 0.94 : 0.78, blending: THREE.AdditiveBlending });
-        const magMat = new THREE.LineBasicMaterial({ color: 0xFF2A85, transparent: true, opacity: isHero ? 0.90 : 0.72, blending: THREE.AdditiveBlending });
-        const coreMat = new THREE.LineBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: isHero ? 0.78 : 0.52, blending: THREE.AdditiveBlending });
+        const cyanMat = new THREE.LineBasicMaterial({ color: 0x00F0FF, transparent: true, opacity: isHero ? 0.94 : 0.78, blending: THREE.AdditiveBlending, depthWrite: false });
+        const magMat = new THREE.LineBasicMaterial({ color: 0xFF2A85, transparent: true, opacity: isHero ? 0.90 : 0.72, blending: THREE.AdditiveBlending, depthWrite: false });
+        const coreMat = new THREE.LineBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: isHero ? 0.78 : 0.52, blending: THREE.AdditiveBlending, depthWrite: false });
 
         const edgeCyan = new THREE.LineSegments(edgesGeo, cyanMat);
         edgeCyan.position.set(-0.018, 0.01, 0.008);
@@ -2608,13 +2935,20 @@
       let isTransitioning = false;
       let transitionPhase = 'frozen';
       let transitionClock = 0;
-      let shatterSeed = 1337;
+      let shatterSeed = (Math.floor(Math.random() * 0xFFFFFF) ^ 1337) >>> 0;
       let pointerNX = 0, pointerNY = 0;
       let isDragging = false, dragStartX = 0, dragStartY = 0;
       let cameraShake = 0;
+      let heroAssemblyGroup = null;
+      let heroAssemblyPieces = [];
+      let weldFlashDecay = 0;
+      let activeShardBounds = null;
+      let activeExcludedRects = [];
 
       function clearGlassEntities() {
         if (heroShardGroup) { restingStageGroup.remove(heroShardGroup); disposeGroup(heroShardGroup); heroShardGroup = null; }
+        if (heroAssemblyGroup) { restingStageGroup.remove(heroAssemblyGroup); disposeGroup(heroAssemblyGroup); heroAssemblyGroup = null; }
+        heroAssemblyPieces = [];
         suspendedGroups.forEach(s => { restingStageGroup.remove(s.group); disposeGroup(s.group); });
         suspendedGroups = [];
         explodingGroups.forEach(e => { glassScene.remove(e.group); disposeGroup(e.group); });
@@ -2628,12 +2962,14 @@
 
       function buildGlassForChapter(seed, isShatterTransition, targetHasShard) {
         const { visW, visH } = getVisibleBounds();
-        const frac = generateFractureMesh(visW, visH, seed);
+        const frac = generateFractureMesh(visW, visH, seed, targetHasShard);
+        activeShardBounds = frac.viewBounds;
+        activeExcludedRects = frac.excludedRects;
         clearGlassEntities();
 
-        dustPoints.visible = targetHasShard;
+        dustPoints.visible = true;
 
-        // If target chapter has a Hero Visualization Shard, build it
+        // If target chapter has a Hero Visualization Shard, build it + its interlocking assembly pieces
         if (targetHasShard) {
           heroMat = new THREE.ShaderMaterial({
             vertexShader: heroGlassVert,
@@ -2641,22 +2977,81 @@
             uniforms: {
               uTopicTex: { value: topicRT.texture },
               uPrevTex: { value: snapshotRT.texture },
-              uBlend: { value: isShatterTransition ? 0.0 : 1.0 },
+              uBlend: { value: 1.0 },
               uTime: { value: 0 },
               uChromaStrength: { value: 1.0 },
               uBoundsMin: { value: new THREE.Vector2() },
-              uBoundsSize: { value: new THREE.Vector2(1, 1) }
+              uBoundsSize: { value: new THREE.Vector2(1, 1) },
+              uPieceOffset: { value: new THREE.Vector2(0, 0) },
+              uOpacity: { value: 1.0 },
+              uReveal: { value: 1.0 },
+              uWeldFlash: { value: 0.0 }
             },
-            transparent: true
+            transparent: true,
+            depthWrite: true,
+            depthTest: true,
+            polygonOffset: true,
+            polygonOffsetFactor: 1,
+            polygonOffsetUnits: 1
           });
 
           heroShardGroup = build3DShardGroup(frac.hero.poly, 0.24, heroMat, true);
           heroMat.uniforms.uBoundsMin.value.copy(heroShardGroup.userData.boundsMin);
           heroMat.uniforms.uBoundsSize.value.copy(heroShardGroup.userData.boundsSize);
           heroShardGroup.position.set(frac.hero.cx, frac.hero.cy, 0.2);
+          heroShardGroup.rotation.set(0.04, -0.14, 0);
           heroShardGroup.userData.homePos = new THREE.Vector3(frac.hero.cx, frac.hero.cy, 0.2);
-          if (isShatterTransition) heroShardGroup.visible = false; // appears as cracks break open
+          if (isShatterTransition) heroShardGroup.visible = false;
           restingStageGroup.add(heroShardGroup);
+
+          if (isShatterTransition && frac.heroPieces && frac.heroPieces.length > 0) {
+            heroAssemblyGroup = new THREE.Group();
+            heroAssemblyGroup.position.set(frac.hero.cx, frac.hero.cy, 0.2);
+            heroAssemblyGroup.rotation.set(0.04, -0.14, 0);
+            heroAssemblyGroup.visible = false;
+            restingStageGroup.add(heroAssemblyGroup);
+
+            const sharedMin = heroShardGroup.userData.boundsMin;
+            const sharedSize = heroShardGroup.userData.boundsSize;
+
+            frac.heroPieces.forEach(piece => {
+              const pMat = new THREE.ShaderMaterial({
+                vertexShader: heroGlassVert,
+                fragmentShader: heroGlassFrag,
+                uniforms: {
+                  uTopicTex: { value: topicRT.texture },
+                  uPrevTex: { value: snapshotRT.texture },
+                  uBlend: { value: 1.0 },
+                  uTime: { value: 0 },
+                  uChromaStrength: { value: 1.6 },
+                  uBoundsMin: { value: sharedMin.clone() },
+                  uBoundsSize: { value: sharedSize.clone() },
+                  uPieceOffset: { value: piece.localOffset.clone() },
+                  uOpacity: { value: 0.0 },
+                  uReveal: { value: 0.0 },
+                  uWeldFlash: { value: 0.0 }
+                },
+                transparent: true
+              });
+              const pg = build3DShardGroup(piece.poly, 0.24, pMat, true);
+              const targetPos = new THREE.Vector3(piece.localOffset.x, piece.localOffset.y, 0);
+              const startPos = targetPos.clone().add(piece.startOffset);
+              pg.position.copy(startPos);
+              pg.rotation.copy(piece.startRot);
+              pg.scale.setScalar(piece.startScale);
+              pg.userData.edgeMats.forEach(m => { m.opacity = 0; });
+              heroAssemblyGroup.add(pg);
+              heroAssemblyPieces.push({
+                group: pg,
+                mat: pMat,
+                startPos,
+                targetPos,
+                startRot: piece.startRot.clone(),
+                startScale: piece.startScale,
+                delay: piece.delay
+              });
+            });
+          }
         } else {
           heroMat = null;
         }
@@ -2675,10 +3070,15 @@
               uniforms: {
                 uPrevTex: { value: snapshotRT.texture },
                 uSnapMix: { value: 0.72 },
-                uOpacity: { value: 0.96 },
+                uOpacity: { value: sh.willReturn ? 1.0 : 0.96 },
                 uVisSize: { value: new THREE.Vector2(visW, visH) }
               },
-              transparent: true
+              transparent: !sh.willReturn,
+              depthWrite: true,
+              depthTest: true,
+              polygonOffset: true,
+              polygonOffsetFactor: 1,
+              polygonOffsetUnits: 1
             });
             const eg = build3DShardGroup(sh.poly, 0.15, eMat, false);
             eg.position.set(sh.cx, sh.cy, 0.05);
@@ -2689,16 +3089,18 @@
             const dy = sh.cy - frac.impact.y;
             const dist = Math.hypot(dx, dy) + 0.35;
             const massFactor = 1.0 / Math.pow(Math.max(sh.area, 0.08), 0.24);
-            const willPullBack = targetHasShard && sh.willReturn;
+            const willPullBack = sh.willReturn;
 
-            // Returning shards still explode outward first (slightly softer speed so they stay visible before gravitating back!)
+            // Returning shards shoot outward fast enough to strike the viewport edge,
+            // then bounce back inward to their dynamic weight-map targets!
+            // Non-returning shards fly cleanly off-screen and fade out.
             const speed = willPullBack
-              ? (2.6 + Math.random() * 2.2) * (1.1 / Math.sqrt(dist))
-              : (5.2 + Math.random() * 4.4) * (1.2 / Math.sqrt(dist)) * massFactor;
+              ? (6.8 + Math.random() * 4.2) * (1.05 / Math.pow(dist, 0.35))
+              : (6.2 + Math.random() * 5.0) * (1.2 / Math.sqrt(dist)) * massFactor;
 
-            const vx = (dx / dist) * speed + (Math.random() - 0.5) * 1.4;
-            const vy = (dy / dist) * speed + (Math.random() - 0.5) * 1.4;
-            const vz = willPullBack ? (1.6 + Math.random() * 2.4) : (3.8 + Math.random() * 6.2);
+            const vx = (dx / dist) * speed + (Math.random() - 0.5) * 1.6;
+            const vy = (dy / dist) * speed + (Math.random() - 0.5) * 1.6;
+            const vz = willPullBack ? (0.8 + Math.random() * 1.4) : (3.8 + Math.random() * 6.2);
 
             explodingGroups.push({
               group: eg,
@@ -2710,10 +3112,15 @@
               returnRot: sh.returnRot ? sh.returnRot.clone() : null,
               returnScale: sh.returnScale || 0.5,
               phase: sh.phase || 0,
-              driftAmp: sh.driftAmp || 0.04,
-              peakCaptured: false,
-              peakPos: new THREE.Vector3(),
-              peakRot: new THREE.Euler()
+              shakeFreq: sh.shakeFreq || 24.0,
+              driftAmp: sh.driftAmp || 0.015,
+              mass: sh.mass || 1.0,
+              radius: sh.radius || 0.25,
+              bounced: false,
+              bounceTime: 0,
+              bouncePos: new THREE.Vector3(),
+              bounceCtrl: new THREE.Vector3(),
+              bounceRot: new THREE.Euler()
             });
           });
 
@@ -2725,8 +3132,8 @@
           webMag.position.set(0.025, -0.015, 0.02);
           crackWebGroup.add(webWhite, webCyan, webMag);
           crackWebGroup.visible = true;
-        } else if (targetHasShard) {
-          // Resting initial build (e.g., on resize): place the returned shards directly at their frozen orbit positions
+        } else {
+          // Resting initial build (load / resize): scatter randomized floating glass shards across full screen behind UI
           frac.allShards.filter(sh => sh.willReturn).forEach(sh => {
             const sMat = new THREE.ShaderMaterial({
               vertexShader: shardGlassVert,
@@ -2734,10 +3141,15 @@
               uniforms: {
                 uPrevTex: { value: snapshotRT.texture },
                 uSnapMix: { value: 0.0 },
-                uOpacity: { value: 0.90 },
+                uOpacity: { value: 1.0 },
                 uVisSize: { value: new THREE.Vector2(visW, visH) }
               },
-              transparent: true
+              transparent: false,
+              depthWrite: true,
+              depthTest: true,
+              polygonOffset: true,
+              polygonOffsetFactor: 1,
+              polygonOffsetUnits: 1
             });
             const sg = build3DShardGroup(sh.poly, 0.13, sMat, false);
             sg.position.copy(sh.returnPos);
@@ -2748,7 +3160,11 @@
               group: sg,
               targetPos: sh.returnPos.clone(),
               targetRot: sh.returnRot.clone(),
+              vel: new THREE.Vector2(0, 0),
+              mass: sh.mass || 1.0,
+              radius: sh.radius || 0.25,
               phase: sh.phase,
+              shakeFreq: sh.shakeFreq || 24.0,
               driftAmp: sh.driftAmp
             });
           });
@@ -2798,7 +3214,7 @@
           clearTopicScene();
         }
 
-        shatterSeed += 7919;
+        shatterSeed = (shatterSeed + 7919 + Math.floor(Math.random() * 131071)) >>> 0;
         buildGlassForChapter(shatterSeed, true, nextChapter.hasShard);
 
         isTransitioning = true;
@@ -3441,23 +3857,65 @@
         if (isTransitioning) {
           transitionClock += dt;
 
+          function updateHeroAssembly(progress, elapsedTime) {
+            if (!heroAssemblyGroup || heroAssemblyPieces.length === 0) return;
+            heroAssemblyGroup.visible = true;
+            // Match idle parallax gently so handoff to heroShardGroup is completely seamless
+            const hp = heroShardGroup ? heroShardGroup.userData.homePos : heroAssemblyGroup.position;
+            heroAssemblyGroup.position.x = hp.x + pointerNX * 0.12 * progress;
+            heroAssemblyGroup.position.y = hp.y + (pointerNY * 0.09 + Math.sin(elapsedTime * 0.9) * 0.04) * progress;
+            heroAssemblyGroup.rotation.y = -0.14 + pointerNX * 0.12 * progress;
+            heroAssemblyGroup.rotation.x = 0.04 - pointerNY * 0.08 * progress;
+
+            heroAssemblyPieces.forEach(piece => {
+              const localU = Math.max(0, Math.min(1, (progress - piece.delay) / Math.max(0.01, 1 - piece.delay)));
+              const ease = 1 - Math.pow(1 - localU, 3.2);
+              piece.group.position.lerpVectors(piece.startPos, piece.targetPos, ease);
+              piece.group.rotation.set(
+                piece.startRot.x * (1 - ease),
+                piece.startRot.y * (1 - ease),
+                piece.startRot.z * (1 - ease)
+              );
+              piece.group.scale.setScalar(piece.startScale + (1.0 - piece.startScale) * ease);
+
+              const fadeIn = Math.min(1, localU / 0.22);
+              const reveal = Math.max(0, Math.min(1, (localU - 0.30) / 0.58));
+              const weld = localU > 0.78 ? Math.sin(((localU - 0.78) / 0.22) * Math.PI) : 0;
+
+              piece.mat.uniforms.uTime.value = elapsedTime;
+              piece.mat.uniforms.uOpacity.value = fadeIn;
+              piece.mat.uniforms.uReveal.value = reveal;
+              piece.mat.uniforms.uWeldFlash.value = weld;
+              piece.mat.uniforms.uChromaStrength.value = 1.0 + (1 - ease) * 1.4;
+              piece.group.userData.edgeMats.forEach((m, idx) => {
+                const baseOp = idx === 0 ? 0.94 : (idx === 1 ? 0.90 : 0.78);
+                m.opacity = fadeIn * baseOp * (1.0 + weld * 0.45);
+              });
+            });
+          }
+
           if (transitionPhase === 'cracking') {
             const p = Math.min(1, transitionClock / 0.16);
             crackWebGroup.scale.setScalar(0.15 + p * 0.85);
             if (transitionClock >= 0.16) {
               transitionPhase = 'exploding';
               crackWebGroup.visible = false;
-              // Keep heroShardGroup hidden during shard flight (dead space in visual zone!)
               if (heroShardGroup) heroShardGroup.visible = false;
+              if (heroAssemblyGroup) heroAssemblyGroup.visible = false;
             }
           } else if (transitionPhase === 'exploding') {
             const tExp = transitionClock - 0.16;
             const totalExp = 1.05;
             const norm = Math.min(1, tExp / totalExp);
-            const pullStart = 0.36;
+            const { visW: expVisW, visH: expVisH } = getVisibleBounds();
+            const edgeX = expVisW * 0.47;
+            const edgeY = expVisH * 0.46;
+            const assemblyOverlapStart = 0.68; // ~70% through shatter explosion
+            const assemblyTotalDur = (1 - assemblyOverlapStart) * totalExp + 0.44;
 
             explodingGroups.forEach(e => {
               if (!e.willReturn) {
+                // Non-returning shards fly cleanly off-screen and fade away
                 e.group.position.addScaledVector(e.vel, dt);
                 e.group.rotation.x += e.angVel.x * dt;
                 e.group.rotation.y += e.angVel.y * dt;
@@ -3466,35 +3924,67 @@
                 e.mat.uniforms.uOpacity.value = fade;
                 e.group.userData.edgeMats.forEach(m => { m.opacity = fade * 0.85; });
               } else {
-                if (norm < pullStart) {
+                if (!e.bounced) {
                   e.group.position.addScaledVector(e.vel, dt);
                   e.group.rotation.x += e.angVel.x * dt;
                   e.group.rotation.y += e.angVel.y * dt;
                   e.group.rotation.z += e.angVel.z * dt;
-                  e.vel.multiplyScalar(Math.pow(0.28, dt));
-                } else {
-                  if (!e.peakCaptured) {
-                    e.peakCaptured = true;
-                    e.peakPos.copy(e.group.position);
-                    e.peakRot.copy(e.group.rotation);
+
+                  const hitX = Math.abs(e.group.position.x) >= edgeX;
+                  const hitY = Math.abs(e.group.position.y) >= edgeY;
+                  if (hitX || hitY || norm >= 0.42) {
+                    e.bounced = true;
+                    e.bounceTime = Math.min(norm, 0.44);
+                    // Clamp right onto the screen edge where it struck, then compute rebound arc inward
+                    e.group.position.x = Math.max(-edgeX, Math.min(edgeX, e.group.position.x));
+                    e.group.position.y = Math.max(-edgeY, Math.min(edgeY, e.group.position.y));
+                    e.bouncePos.copy(e.group.position);
+                    e.bounceRot.copy(e.group.rotation);
+                    const rx = hitX ? -e.vel.x * 0.16 : e.vel.x * 0.08;
+                    const ry = hitY ? -e.vel.y * 0.16 : e.vel.y * 0.08;
+                    e.bounceCtrl.set(
+                      (e.bouncePos.x + e.returnPos.x) * 0.5 + rx,
+                      (e.bouncePos.y + e.returnPos.y) * 0.5 + ry,
+                      (e.bouncePos.z + e.returnPos.z) * 0.5 - 0.35
+                    );
                   }
-                  const u = Math.min(1, (norm - pullStart) / (1 - pullStart));
-                  const gravEase = 1 - Math.pow(1 - u, 3.2);
-                  e.group.position.lerpVectors(e.peakPos, e.returnPos, gravEase);
+                } else {
+                  const u = Math.min(1, (norm - e.bounceTime) / Math.max(0.08, 1 - e.bounceTime));
+                  const ease = 1 - Math.pow(1 - u, 3.2);
+                  const omt = 1 - ease;
+                  // Quadratic Bezier rebound from screen edge -> weight-map destination
+                  const bx = omt * omt * e.bouncePos.x + 2 * omt * ease * e.bounceCtrl.x + ease * ease * e.returnPos.x;
+                  const by = omt * omt * e.bouncePos.y + 2 * omt * ease * e.bounceCtrl.y + ease * ease * e.returnPos.y;
+                  const bz = omt * omt * e.bouncePos.z + 2 * omt * ease * e.bounceCtrl.z + ease * ease * e.returnPos.z;
+
+                  // Seamlessly blend in the time-freeze tremor as the shard locks into place (no immobile pause!)
+                  const tremorBlend = Math.max(0, (ease - 0.72) / 0.28);
+                  const f = e.shakeFreq;
+                  const sx = (Math.sin(elapsed * f + e.phase) * 0.65 + Math.sin(elapsed * f * 1.73 + e.phase * 2.1) * 0.35) * e.driftAmp * tremorBlend;
+                  const sy = (Math.cos(elapsed * f * 1.19 + e.phase * 1.3) * 0.65 + Math.cos(elapsed * f * 2.07 + e.phase) * 0.35) * e.driftAmp * tremorBlend;
+
+                  e.group.position.set(bx + sx, by + sy, bz);
                   e.group.rotation.set(
-                    e.peakRot.x + (e.returnRot.x - e.peakRot.x) * gravEase,
-                    e.peakRot.y + (e.returnRot.y - e.peakRot.y) * gravEase,
-                    e.peakRot.z + (e.returnRot.z - e.peakRot.z) * gravEase
+                    e.bounceRot.x + (e.returnRot.x - e.bounceRot.x) * ease,
+                    e.bounceRot.y + (e.returnRot.y - e.bounceRot.y) * ease,
+                    e.bounceRot.z + (e.returnRot.z - e.bounceRot.z) * ease
                   );
-                  const sc = 1.0 + (e.returnScale - 1.0) * gravEase;
+                  const sc = 1.0 + (e.returnScale - 1.0) * ease;
                   e.group.scale.setScalar(sc);
-                  e.mat.uniforms.uSnapMix.value = Math.max(0, 0.72 * (1 - u * 1.4));
+                  e.mat.uniforms.uSnapMix.value = Math.max(0, 0.72 * (1 - u * 1.45));
                 }
               }
             });
 
+            // Overlap: start assembling the visualization pane's returning glass shards at ~70%
+            if (norm >= assemblyOverlapStart && heroAssemblyPieces.length > 0) {
+              const aElapsed = tExp - assemblyOverlapStart * totalExp;
+              const aProg = Math.min(1, aElapsed / assemblyTotalDur);
+              updateHeroAssembly(aProg, elapsed);
+            }
+
             if (norm >= 1.0) {
-              // Promote gravitated-back shards into suspendedGroups
+              // Promote gravitated-back shards into suspendedGroups (behind Content pane!)
               explodingGroups.forEach(e => {
                 if (e.willReturn) {
                   glassScene.remove(e.group);
@@ -3503,12 +3993,16 @@
                   e.group.rotation.copy(e.returnRot);
                   e.group.scale.setScalar(e.returnScale);
                   e.mat.uniforms.uSnapMix.value = 0.0;
-                  e.mat.uniforms.uOpacity.value = 0.90;
+                  e.mat.uniforms.uOpacity.value = 1.0;
                   suspendedGroups.push({
                     group: e.group,
                     targetPos: e.returnPos.clone(),
                     targetRot: e.returnRot.clone(),
+                    vel: new THREE.Vector2(0, 0),
+                    mass: e.mass || 1.0,
+                    radius: e.radius || 0.25,
                     phase: e.phase,
+                    shakeFreq: e.shakeFreq || 24.0,
                     driftAmp: e.driftAmp
                   });
                 } else {
@@ -3519,56 +4013,139 @@
               explodingGroups = [];
               canvas.classList.remove('is-shatter-top');
 
-              // Now let the main visualization pane fall smoothly into place into the dead space!
-              if (heroShardGroup && heroMat) {
-                transitionPhase = 'settling';
-                transitionClock = 0;
-                heroShardGroup.visible = true;
-                heroMat.uniforms.uBlend.value = 1.0;
+              if (heroShardGroup && heroMat && heroAssemblyPieces.length > 0) {
+                transitionPhase = 'assembling';
+                transitionClock = (1 - assemblyOverlapStart) * totalExp;
               } else {
                 isTransitioning = false;
                 transitionPhase = 'frozen';
               }
             }
-          } else if (transitionPhase === 'settling') {
-            const settleDur = 0.46;
-            const sNorm = Math.min(1, transitionClock / settleDur);
-            // Smooth physical drop-in with gentle deceleration into frozen state
-            const easeOut = 1 - Math.pow(1 - sNorm, 3.2);
-            if (heroShardGroup && heroMat) {
-              const hp = heroShardGroup.userData.homePos;
-              heroShardGroup.position.x = hp.x;
-              heroShardGroup.position.y = hp.y + (1 - easeOut) * 1.35;
-              heroShardGroup.position.z = hp.z + (1 - easeOut) * 1.55;
-              heroShardGroup.rotation.y = -0.14 + (1 - easeOut) * 0.42;
-              heroShardGroup.rotation.x = 0.04 - (1 - easeOut) * 0.26;
-              heroShardGroup.scale.setScalar(0.86 + 0.14 * easeOut);
-              heroMat.uniforms.uBlend.value = 1.0;
-              heroMat.uniforms.uChromaStrength.value = 1.0 + (1 - easeOut) * 1.8;
-            }
-            if (sNorm >= 1.0) {
-              if (heroShardGroup) heroShardGroup.scale.setScalar(1.0);
+          } else if (transitionPhase === 'assembling') {
+            const assemblyTotalDur = (1 - 0.68) * 1.05 + 0.44;
+            const aProg = Math.min(1, transitionClock / assemblyTotalDur);
+            updateHeroAssembly(aProg, elapsed);
+
+            // Ambient shards immediately tremble in temporal stasis while visualization finishes fusing
+            suspendedGroups.forEach(s => {
+              const f = s.shakeFreq || 24.0;
+              const jolt = Math.pow(Math.max(0, Math.sin(elapsed * 3.1 + s.phase * 1.7)), 14.0) * 1.35 + 1.0;
+              const sx = (Math.sin(elapsed * f + s.phase) * 0.65 + Math.sin(elapsed * f * 1.73 + s.phase * 2.1) * 0.35) * s.driftAmp * jolt;
+              const sy = (Math.cos(elapsed * f * 1.19 + s.phase * 1.3) * 0.65 + Math.cos(elapsed * f * 2.07 + s.phase) * 0.35) * s.driftAmp * jolt;
+              const sr = Math.sin(elapsed * f * 1.41 + s.phase * 0.7) * (s.driftAmp * 0.85) * jolt;
+              s.group.position.x = s.targetPos.x + pointerNX * (0.18 + s.driftAmp * 2.0) + sx;
+              s.group.position.y = s.targetPos.y + pointerNY * 0.14 + sy;
+              s.group.rotation.x = s.targetRot.x + sr * 0.45;
+              s.group.rotation.y = s.targetRot.y - sr * 0.45;
+              s.group.rotation.z = s.targetRot.z + sr;
+            });
+
+            if (aProg >= 1.0) {
+              // Seamless weld handoff from interlocking pieces to unified Hero Shard
+              if (heroAssemblyGroup) {
+                restingStageGroup.remove(heroAssemblyGroup);
+                disposeGroup(heroAssemblyGroup);
+                heroAssemblyGroup = null;
+              }
+              heroAssemblyPieces = [];
+              if (heroShardGroup && heroMat) {
+                const hp = heroShardGroup.userData.homePos;
+                heroShardGroup.position.set(hp.x + pointerNX * 0.12, hp.y + pointerNY * 0.09 + Math.sin(elapsed * 0.9) * 0.04, hp.z);
+                heroShardGroup.rotation.set(0.04 - pointerNY * 0.08, -0.14 + pointerNX * 0.12, 0);
+                heroShardGroup.scale.setScalar(1.0);
+                heroShardGroup.visible = true;
+                heroMat.uniforms.uBlend.value = 1.0;
+                heroMat.uniforms.uReveal.value = 1.0;
+                heroMat.uniforms.uOpacity.value = 1.0;
+                heroMat.uniforms.uWeldFlash.value = 0.65;
+                weldFlashDecay = 0.65;
+              }
               isTransitioning = false;
               transitionPhase = 'frozen';
             }
           }
-        } else if (curHasShard) {
-          // 3. Frozen-in-Time Idle State (subtle zero-gravity drift + cursor parallax)
-          if (heroShardGroup) {
+        } else {
+          // 3. Frozen-in-Time Idle State across ALL slides (shards behind Content panes + Hero Shard)
+          if (curHasShard && heroShardGroup) {
             const hp = heroShardGroup.userData.homePos;
             heroShardGroup.position.x = hp.x + pointerNX * 0.12;
             heroShardGroup.position.y = hp.y + pointerNY * 0.09 + Math.sin(elapsed * 0.9) * 0.04;
             heroShardGroup.rotation.y = -0.14 + pointerNX * 0.12;
             heroShardGroup.rotation.x = 0.04 - pointerNY * 0.08;
           }
+          // Lightweight damped 3-nearest-neighbor collision solver (proportional to inverse mass)
+          const sCount = suspendedGroups.length;
+          if (sCount >= 2 && activeShardBounds) {
+            const damping = Math.pow(0.06, dt);
+            for (let i = 0; i < sCount; i++) {
+              const a = suspendedGroups[i];
+              let n1 = -1, n2 = -1, n3 = -1;
+              let d1 = Infinity, d2 = Infinity, d3 = Infinity;
+              for (let j = 0; j < sCount; j++) {
+                if (i === j) continue;
+                const b = suspendedGroups[j];
+                const dx = a.targetPos.x - b.targetPos.x;
+                const dy = a.targetPos.y - b.targetPos.y;
+                const dSq = dx * dx + dy * dy;
+                if (dSq < d1) { d3 = d2; n3 = n2; d2 = d1; n2 = n1; d1 = dSq; n1 = j; }
+                else if (dSq < d2) { d3 = d2; n3 = n2; d2 = dSq; n2 = j; }
+                else if (dSq < d3) { d3 = dSq; n3 = j; }
+              }
+              const nbrs = [n1, n2, n3];
+              for (let k = 0; k < 3; k++) {
+                const j = nbrs[k];
+                if (j < 0) continue;
+                const b = suspendedGroups[j];
+                let dx = a.targetPos.x - b.targetPos.x;
+                let dy = a.targetPos.y - b.targetPos.y;
+                let dist = Math.hypot(dx, dy);
+                const minDist = (a.radius + b.radius) * 1.04;
+                if (dist < minDist && dist > 1e-4) {
+                  const pen = minDist - dist;
+                  dx /= dist;
+                  dy /= dist;
+                  const invA = 1 / a.mass;
+                  const invB = 1 / b.mass;
+                  const shareA = invA / (invA + invB);
+                  a.vel.x += dx * pen * shareA * 3.2;
+                  a.vel.y += dy * pen * shareA * 3.2;
+                }
+              }
+            }
+            for (let i = 0; i < sCount; i++) {
+              const s = suspendedGroups[i];
+              s.vel.multiplyScalar(damping);
+              if (s.vel.lengthSq() < 1e-6) {
+                s.vel.set(0, 0);
+              } else {
+                s.targetPos.x += s.vel.x * dt;
+                s.targetPos.y += s.vel.y * dt;
+                for (let r = 0; r < activeExcludedRects.length; r++) {
+                  pushOutsideRect(s.targetPos, activeExcludedRects[r], 0.03);
+                }
+                s.targetPos.x = Math.max(activeShardBounds.minX, Math.min(activeShardBounds.maxX, s.targetPos.x));
+                s.targetPos.y = Math.max(activeShardBounds.minY, Math.min(activeShardBounds.maxY, s.targetPos.y));
+              }
+            }
+          }
           suspendedGroups.forEach(s => {
-            s.group.position.x = s.targetPos.x + pointerNX * (0.18 + s.driftAmp * 2.0);
-            s.group.position.y = s.targetPos.y + pointerNY * 0.14 + Math.sin(elapsed * 0.75 + s.phase) * s.driftAmp;
-            s.group.rotation.x = s.targetRot.x + Math.sin(elapsed * 0.4 + s.phase) * 0.025;
-            s.group.rotation.y = s.targetRot.y + Math.cos(elapsed * 0.35 + s.phase) * 0.025;
+            const f = s.shakeFreq || 24.0;
+            const jolt = Math.pow(Math.max(0, Math.sin(elapsed * 3.1 + s.phase * 1.7)), 14.0) * 1.35 + 1.0;
+            const sx = (Math.sin(elapsed * f + s.phase) * 0.65 + Math.sin(elapsed * f * 1.73 + s.phase * 2.1) * 0.35) * s.driftAmp * jolt;
+            const sy = (Math.cos(elapsed * f * 1.19 + s.phase * 1.3) * 0.65 + Math.cos(elapsed * f * 2.07 + s.phase) * 0.35) * s.driftAmp * jolt;
+            const sr = Math.sin(elapsed * f * 1.41 + s.phase * 0.7) * (s.driftAmp * 0.85) * jolt;
+            s.group.position.x = s.targetPos.x + pointerNX * (0.18 + s.driftAmp * 2.0) + sx;
+            s.group.position.y = s.targetPos.y + pointerNY * 0.14 + sy;
+            s.group.rotation.x = s.targetRot.x + sr * 0.45;
+            s.group.rotation.y = s.targetRot.y - sr * 0.45;
+            s.group.rotation.z = s.targetRot.z + sr;
           });
         }
 
+        if (weldFlashDecay > 0.001) {
+          weldFlashDecay = Math.max(0, weldFlashDecay - dt * 2.4);
+          if (heroMat) heroMat.uniforms.uWeldFlash.value = weldFlashDecay;
+        }
         if (heroMat) { heroMat.uniforms.uTime.value = elapsed; if (!isTransitioning) heroMat.uniforms.uChromaStrength.value = isHoveringShard ? 1.85 : 1.0; }
         dustPoints.rotation.y = elapsed * 0.02 + pointerNX * 0.04;
 

@@ -125,12 +125,18 @@
 
     .nav-pill {
       font-family: 'Silkscreen', monospace;
-      font-size: 10px;
-      padding: 5px 6.5px;
+      font-size: 9px;
+      padding: 5px 4.5px;
       color: #A1A1AA;
       border: 1px solid transparent;
       transition: all 0.18s ease;
       white-space: nowrap;
+    }
+    @media (min-width: 1440px) {
+      .nav-pill {
+        font-size: 10px;
+        padding: 5px 6.5px;
+      }
     }
     .nav-pill:hover {
       color: #FFFFFF;
@@ -327,7 +333,7 @@
   <div id="chapter-stage">
 
     <!-- TOP NAVIGATION BAR -->
-    <header class="w-full px-3 sm:px-6 pt-3 pb-2 pointer-events-auto z-20 bg-black/90 border-b border-white/10">
+    <header class="w-full px-3 sm:px-4 2xl:px-6 pt-3 pb-2 pointer-events-auto z-20 bg-black/90 border-b border-white/10">
       <div class="w-full max-w-[1800px] mx-auto flex items-center justify-between gap-2">
         <button id="brand-home-btn" type="button" class="flex items-center gap-2 sm:gap-2.5 group text-left shrink-0">
           <div class="w-7 h-7 sm:w-8 sm:h-8 bg-black border border-white/40 flex items-center justify-center font-pixel text-[11px] sm:text-xs text-white" style="box-shadow: -1.5px 0 0 rgba(0,240,255,0.75), 1.5px 0 0 rgba(255,42,133,0.75);">
@@ -339,16 +345,17 @@
           </div>
         </button>
 
-        <!-- Desktop Chapter Nav (Exact New Order: Hero -> M-BLT I, II, III -> Pruning -> Systems -> Shortcuts [WIP] -> About) -->
+        <!-- Desktop Chapter Nav (Hero -> M-BLT I, II, III -> Pruning -> DINO-Text -> Systems -> Shortcuts [WIP] -> About) -->
         <nav class="hidden xl:flex items-center gap-0.5 bg-black border border-white/15 px-1 py-0.5" aria-label="Portfolio Chapters">
           <button type="button" data-go-chapter="0" class="nav-pill is-active">00 HERO</button>
           <button type="button" data-go-chapter="1" class="nav-pill">01 M-BLT·I</button>
           <button type="button" data-go-chapter="2" class="nav-pill">02 M-BLT·II</button>
           <button type="button" data-go-chapter="3" class="nav-pill">03 M-BLT·III</button>
           <button type="button" data-go-chapter="4" class="nav-pill">04 PRUNING</button>
-          <button type="button" data-go-chapter="5" class="nav-pill">05 SYSTEMS</button>
-          <button type="button" data-go-chapter="6" class="nav-pill">06 SHORTCUTS <span class="text-amber-300">[WIP]</span></button>
-          <button type="button" data-go-chapter="7" class="nav-pill">07 ABOUT</button>
+          <button type="button" data-go-chapter="5" class="nav-pill">05 DINO-TEXT</button>
+          <button type="button" data-go-chapter="6" class="nav-pill">06 SYSTEMS</button>
+          <button type="button" data-go-chapter="7" class="nav-pill">07 SHORTCUTS <span class="text-amber-300">[WIP]</span></button>
+          <button type="button" data-go-chapter="8" class="nav-pill">08 ABOUT</button>
         </nav>
 
         <!-- Right Controls -->
@@ -381,9 +388,10 @@
       <button type="button" data-go-chapter="2" class="nav-pill text-left">02 // M-BLT · RAGGED KV</button>
       <button type="button" data-go-chapter="3" class="nav-pill text-left">03 // M-BLT · TOKEN GEN</button>
       <button type="button" data-go-chapter="4" class="nav-pill text-left">04 // PRUNING (11T)</button>
-      <button type="button" data-go-chapter="5" class="nav-pill text-left">05 // SYSTEMS &amp; OSS</button>
-      <button type="button" data-go-chapter="6" class="nav-pill text-left">06 // SHORTCUTS [WIP]</button>
-      <button type="button" data-go-chapter="7" class="nav-pill text-left">07 // ABOUT &amp; CONTACT</button>
+      <button type="button" data-go-chapter="5" class="nav-pill text-left">05 // DINO-TEXT SEARCH</button>
+      <button type="button" data-go-chapter="6" class="nav-pill text-left">06 // SYSTEMS &amp; OSS</button>
+      <button type="button" data-go-chapter="7" class="nav-pill text-left">07 // SHORTCUTS [WIP]</button>
+      <button type="button" data-go-chapter="8" class="nav-pill text-left">08 // ABOUT &amp; CONTACT</button>
     </div>
 
     <!-- MAIN CONTENT & MOBILE VERTICAL SCROLL CONTAINER -->
@@ -402,7 +410,7 @@
     <footer class="w-full px-3 sm:px-6 py-2.5 sm:py-3 pointer-events-auto z-20 bg-black/90 border-t border-white/10">
       <div class="w-full max-w-[1800px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <div class="font-pixel text-[11px] sm:text-xs text-white tabular-nums shrink-0" id="chapter-counter">01 / 08</div>
+          <div class="font-pixel text-[11px] sm:text-xs text-white tabular-nums shrink-0" id="chapter-counter">01 / 09</div>
           <div class="h-[2px] w-16 sm:w-36 bg-white/15 overflow-hidden">
             <div id="chapter-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-white to-pink-500 transition-all duration-500" style="width: 12.5%;"></div>
           </div>
@@ -830,8 +838,8 @@
           agenda: [
             { idx: 1, tag: '01–03 · M-BLT', desc: 'Contiguous 8-layer skipping, ragged KV cache & live GSM8K routing (Under Review)', col: 'text-emerald-300' },
             { idx: 4, tag: '04 · PRUNING', desc: 'LR cooldown vs token density across 48 checkpoints up to 11T tokens (Preprint)', col: 'text-amber-300' },
-            { idx: 5, tag: '05 · SYSTEMS', desc: 'Fused Triton SwiGLU (1.18×), Stanford HazyResearch/ncm & NLTK PR #3461', col: 'text-pink-400' },
-            { idx: 6, tag: '06 · SHORTCUTS [WIP]', desc: 'Local rules without global invariants & causal activation patching', col: 'text-cyan-300' }
+            { idx: 5, tag: '05 · DINO-TEXT', desc: 'Zero-reindexing text search on DINOv2/v3 vector DBs (66.2% R@1 · 95.5% R@10)', col: 'text-cyan-300' },
+            { idx: 6, tag: '06–07 · SYS & INTERP', desc: 'Triton SwiGLU (1.18×), Local RAG, NLTK #3461 & OOD Shortcut Patching [WIP]', col: 'text-pink-400' }
           ],
           controls: [],
           links: [
@@ -926,13 +934,36 @@
           ],
           links: [
             { label: 'DATA & BIBTEX', action: 'openModal', modalKey: 'paper1', primary: true },
-            { label: 'READ DOI ↗', href: 'https://doi.org/10.5281/zenodo.23602430' }
+            { label: 'READ DOI ↗', href: 'https://doi.org/10.5281/zenodo.23602430' },
+            { label: 'NEXT: DINO-TEXT ►', action: 'goChapter', targetIdx: 5 }
+          ]
+        },
+        {
+          id: 'dinotext',
+          hasShard: true,
+          kicker: 'PROJECT 03 // CROSS-MODAL RETRIEVAL · OPEN SOURCE',
+          title: 'DINO-TEXT-SEARCH: ZERO-REINDEX TEXT SEARCH',
+          subtitle: 'Add Text Search to Any Existing DINOv2 or DINOv3 Vector Database in 3 Lines of Python',
+          body: 'Maps text queries from a frozen 109M all-mpnet-base-v2 encoder (384 tokens — 5× CLIP’s 77-token limit) directly into untouched DINOv2/DINOv3 image indexes using tiny 2–12 MB InfoNCE-trained .safetensors maps in pure NumPy. Covers all 7 DINOv2/v3 backbones (56 pre-fitted Hub adapters) with zero DB migration.',
+          kpis: [
+            { val: '66.2%', label: 'FLICKR30K R@1', sub: '91.1% R@5 · 95.5% R@10 (7B)', accent: 'text-emerald-300' },
+            { val: '0 RE-INDEX', label: 'RAW COSINE', sub: '64.0% R@1 / 95.0% R@10 (L/16)', accent: 'text-cyan-300' },
+            { val: '384 TOK', label: '5× CLIP LIMIT', sub: '2–12 MB · 7 backbones · 56 maps', accent: 'text-amber-300' }
+          ],
+          controls: [
+            { label: 'ZERO-REINDEX PIPELINE', modeKey: 'dinoMode', val: 'pipeline' },
+            { label: '7-BACKBONE BENCHMARKS', modeKey: 'dinoMode', val: 'bench' }
+          ],
+          links: [
+            { label: 'BENCHMARKS & CODE', action: 'openModal', modalKey: 'dinotext', primary: true },
+            { label: 'GITHUB REPO ↗', href: 'https://github.com/Shivansh-Game/dino-text-search' },
+            { label: 'NEXT: SYSTEMS ►', action: 'goChapter', targetIdx: 6 }
           ]
         },
         {
           id: 'systems',
           hasShard: false,
-          kicker: 'PROJECT 03 // GPU KERNELS, LOCAL RAG & OPEN SOURCE',
+          kicker: 'PROJECT 04 // GPU KERNELS, LOCAL RAG & OPEN SOURCE',
           title: 'TRITON KERNELS, LOCAL RAG & UPSTREAM FIXES',
           subtitle: 'Fused SwiGLU (1.18×), Multimodal Local RAG (<3 GB VRAM), HazyResearch/ncm & NLTK PR #3461',
           body: 'Systems engineering and upstream open-source contributions spanning custom OpenAI Triton GPU kernels, low-VRAM multimodal retrieval, non-autoregressive model diagnostics, and core NLP tokenization fixes.',
@@ -954,14 +985,14 @@
             { label: 'TRITON REPO ↗', href: 'https://github.com/Shivansh-Game/SwiGLU-triton-implementation' },
             { label: 'NCM FORK ↗', href: 'https://github.com/Shivansh-Game/ncm' },
             { label: 'NLTK PR #3461 ↗', href: 'https://github.com/nltk/nltk/pull/3461' },
-            { label: 'NEXT: SHORTCUTS [WIP] ►', action: 'goChapter', targetIdx: 6 }
+            { label: 'NEXT: SHORTCUTS [WIP] ►', action: 'goChapter', targetIdx: 7 }
           ]
         },
         {
           id: 'paper2',
           hasShard: true,
           isWip: true,
-          kicker: 'PROJECT 04 // WORK IN PROGRESS (WIP) · PREPRINT (OCT 2026)',
+          kicker: 'PROJECT 05 // WORK IN PROGRESS (WIP) · PREPRINT (OCT 2026)',
           title: 'LOCAL RULES WITHOUT GLOBAL INVARIANTS',
           subtitle: 'Out-of-Distribution Shortcut Learning in Autoregressive Transformers',
           body: 'Across a 170× sweep (58K–9.94M params) and 12-bit scaling (16.8M pairs), every baseline reaches 99.95%–100% ID accuracy but 0.00% on 1-bit OOD queries—routing multi-step queries to a d ≤ 6 shortcut instead. Layer 2 builds a 1-step parity circuit (92.7% MLP) that never transfers to 3-step queries (45.9% cross-ctx linear).',
@@ -983,7 +1014,7 @@
         {
           id: 'about',
           hasShard: false,
-          kicker: '07 // EDUCATION, SKILLS & CONTACT',
+          kicker: '08 // EDUCATION, SKILLS & CONTACT',
           title: 'SHIVANSH SHARMA · MGIT HYDERABAD',
           subtitle: 'B.Tech CSE (AI & ML), Class of 2029 · Open to Research Internships & Remote ML Systems Collaborations',
           body: 'Based in Hyderabad, Telangana, India. Building reproducible consumer-GPU LLM inference systems, fused Triton kernels, and mechanistic interpretability diagnostics.',
@@ -1092,6 +1123,39 @@
               </div>
               <p class="mt-2 text-[11px] text-zinc-400">Pythia-2.8B Layer-30 Anomaly (Table 16): Dropping L16 &amp; L19–29 cuts L30 input norm by 52% (230.1 → 110.1), triggering a 4.24× update shock (62.3 → 264.5, PPL 54,412).</p>
             </div>
+          `
+        },
+        dinotext: {
+          kicker: 'PROJECT 03 // DINO-TEXT-SEARCH (MIT LICENSE)',
+          title: 'dino-text-search: Zero-Reindexing Text Search for DINOv2 & DINOv3 Vector DBs',
+          doi: 'https://github.com/Shivansh-Game/dino-text-search',
+          bibtex: `pip install "dino-text-search[hf] @ git+https://github.com/Shivansh-Game/dino-text-search.git"`,
+          html: `
+            <div class="p-3.5 border border-cyan-400/40 bg-cyan-500/10 space-y-2">
+              <div class="font-pixel text-[10px] text-cyan-300">3-LINE QUICKSTART (PURE NUMPY PROJECTION · ZERO DB MIGRATION)</div>
+              <pre class="overflow-x-auto text-[11px] text-zinc-100 leading-relaxed"><code>from dino_text import DinoTextQuery
+enc = DinoTextQuery.from_hub(preset="dinov3-vitl16-cls", map_type="infonce_linear", mode="raw_cosine")
+q_vec = enc.encode("a golden retriever running on a beach")  # Query FAISS / Qdrant / Pinecone / pgvector</code></pre>
+            </div>
+            <div>
+              <div class="font-pixel text-[11px] text-white mb-2">FLICKR30K 1K TEST (TEXT → IMAGE) // BEST PER BACKBONE (69,504 TRAIN PAIRS)</div>
+              <div class="overflow-x-auto border border-white/15">
+                <table class="w-full text-left text-[11px] tabular-nums">
+                  <thead class="bg-white/10 text-zinc-300"><tr><th class="p-2">Backbone</th><th class="p-2">Map</th><th class="p-2">Dim</th><th class="p-2 text-right">R@1</th><th class="p-2 text-right">R@5</th><th class="p-2 text-right">R@10</th></tr></thead>
+                  <tbody class="divide-y divide-white/10">
+                    <tr class="bg-emerald-500/10"><td class="p-2 text-emerald-300 font-semibold">DINOv3 ViT-7B/16</td><td class="p-2">linear / mlp</td><td class="p-2">768→8192</td><td class="p-2 text-right text-emerald-300 font-semibold">66.2%</td><td class="p-2 text-right">91.1%</td><td class="p-2 text-right text-emerald-300 font-semibold">95.5%</td></tr>
+                    <tr class="bg-cyan-500/10"><td class="p-2 text-cyan-300 font-semibold">DINOv3 ViT-L/16</td><td class="p-2">infonce_linear</td><td class="p-2">768→2048</td><td class="p-2 text-right text-cyan-300 font-semibold">65.8%</td><td class="p-2 text-right">90.3%</td><td class="p-2 text-right">95.2%</td></tr>
+                    <tr><td class="p-2 text-zinc-200">DINOv3 ViT-L/16 (raw_cosine)</td><td class="p-2">infonce_linear</td><td class="p-2">768→2048</td><td class="p-2 text-right text-amber-300">64.0%</td><td class="p-2 text-right">89.8%</td><td class="p-2 text-right">95.0%</td></tr>
+                    <tr><td class="p-2">DINOv3 ViT-H+/16</td><td class="p-2">infonce_mlp</td><td class="p-2">768→2560</td><td class="p-2 text-right">62.8%</td><td class="p-2 text-right">88.5%</td><td class="p-2 text-right">95.0%</td></tr>
+                    <tr><td class="p-2">DINOv2 ViT-L/14</td><td class="p-2">infonce_mlp</td><td class="p-2">768→2048</td><td class="p-2 text-right">62.7%</td><td class="p-2 text-right">88.6%</td><td class="p-2 text-right">95.3%</td></tr>
+                    <tr><td class="p-2">DINOv2 ViT-g/14</td><td class="p-2">infonce_linear</td><td class="p-2">768→3072</td><td class="p-2 text-right">62.5%</td><td class="p-2 text-right">88.9%</td><td class="p-2 text-right">94.5%</td></tr>
+                    <tr><td class="p-2">DINOv2 ViT-B/14</td><td class="p-2">infonce_linear</td><td class="p-2">768→1536</td><td class="p-2 text-right">60.5%</td><td class="p-2 text-right">87.4%</td><td class="p-2 text-right">93.2%</td></tr>
+                    <tr><td class="p-2">DINOv2 ViT-S/14</td><td class="p-2">infonce_mlp</td><td class="p-2">768→768</td><td class="p-2 text-right">52.5%</td><td class="p-2 text-right">81.7%</td><td class="p-2 text-right">91.1%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-400">Supports custom domain adaptation in seconds via <code class="text-cyan-300">fit_adapter(...)</code> (InfoNCE linear/MLP, Ridge, or Orthogonal) directly on existing DINO embeddings. Pre-fitted weights hosted on Hugging Face Hub (<code class="text-zinc-200">Shivansh-1127581/dino-text-rotations</code>). Click COPY BIBTEX below to copy the pip install command.</p>
           `
         },
         systems: {
@@ -1971,6 +2035,7 @@
         mbltSkip: true,
         kvMode: 'int4_26',
         p1Mode: 'smollm2',
+        dinoMode: 'pipeline',
         p2Mode: 'corrupt',
         sysMode: 'fused'
       };
@@ -2920,11 +2985,424 @@
         };
       }
 
+      // --- SHARED 2D CANVAS DRAWER: DINO-TEXT-SEARCH (ALIGNMENT PIPELINE & 7-BACKBONE BENCHMARKS) ---
+      function drawDinoText2DDiagram(ctx, W, H, mode, time) {
+        ctx.fillStyle = '#04060B';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+
+        const hdrH = Math.round(H * 0.115);
+        ctx.fillStyle = '#0B101D';
+        ctx.fillRect(30, 30, W - 60, hdrH);
+        ctx.strokeStyle = mode === 'pipeline' ? 'rgba(0, 240, 255, 0.55)' : 'rgba(52, 211, 153, 0.55)';
+        ctx.strokeRect(30, 30, W - 60, hdrH);
+
+        const hdrMaxW = W - 92;
+        ctx.font = `bold ${Math.round(W * 0.0205)}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = '#FFFFFF';
+        if (mode === 'pipeline') {
+          ctx.fillText('DINO-TEXT-SEARCH // ZERO-REINDEXING CROSS-MODAL BRIDGE', 46, 30 + Math.round(hdrH * 0.45), hdrMaxW);
+          ctx.font = `600 ${Math.round(W * 0.014)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#00F0FF';
+          ctx.fillText('Frozen 109M Text Encoder → 2–12 MB InfoNCE Map (NumPy) → Untouched DINOv2/v3 DB', 46, 30 + Math.round(hdrH * 0.82), hdrMaxW);
+
+          const topY = 30 + hdrH + Math.round(H * 0.045);
+          const stageH = Math.round(H * 0.56);
+          const padX = 38;
+          const usableW = W - padX * 2;
+          const col1W = Math.round(usableW * 0.285);
+          const col2W = Math.round(usableW * 0.245);
+          const gapW = Math.round(usableW * 0.055);
+          const col3W = usableW - col1W - col2W - gapW * 2;
+
+          const x1 = padX;
+          const x2 = x1 + col1W + gapW;
+          const x3 = x2 + col2W + gapW;
+
+          // Animated queries cycling smoothly
+          const queries = [
+            { q: '"golden retriever on beach"', top: 'IMG_4021 · cos 0.89', cluster: 0 },
+            { q: '"red cyclist on mountain road"', top: 'IMG_1874 · cos 0.86', cluster: 1 },
+            { q: '"street market lanterns at dusk"', top: 'IMG_7309 · cos 0.91', cluster: 2 }
+          ];
+          const qIdx = Math.floor(time / 3.4) % queries.length;
+          const activeQ = queries[qIdx];
+
+          // --- COLUMN 1: FROZEN TEXT ENCODER ---
+          ctx.fillStyle = '#090D16';
+          ctx.fillRect(x1, topY, col1W, stageH);
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.70)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x1, topY, col1W, stageH);
+
+          ctx.font = `bold ${Math.round(W * 0.0155)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#00F0FF';
+          ctx.fillText('1. TEXT QUERY', x1 + 14, topY + 30);
+          ctx.font = `600 ${Math.round(W * 0.0125)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#A1A1AA';
+          ctx.fillText('all-mpnet-base-v2', x1 + 14, topY + 54);
+          ctx.fillText('109M · Frozen · 768-d', x1 + 14, topY + 74);
+
+          // Query prompt box
+          const qBoxY = topY + Math.round(stageH * 0.24);
+          const qBoxH = Math.round(stageH * 0.22);
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.11)';
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(x1 + 14, qBoxY, col1W - 28, qBoxH);
+          ctx.strokeRect(x1 + 14, qBoxY, col1W - 28, qBoxH);
+          ctx.font = `bold ${Math.round(W * 0.0115)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#9CA3AF';
+          ctx.fillText('LIVE QUERY (≤384 TOK):', x1 + 22, qBoxY + 22);
+          ctx.font = `bold ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#FFFFFF';
+          const qText = activeQ.q;
+          if (qText.length > 22) {
+            const splitAt = qText.lastIndexOf(' ', 22);
+            ctx.fillText(qText.slice(0, splitAt > 0 ? splitAt : 22), x1 + 22, qBoxY + 46);
+            ctx.fillText(qText.slice((splitAt > 0 ? splitAt : 22)).trim(), x1 + 22, qBoxY + 66);
+          } else {
+            ctx.fillText(qText, x1 + 22, qBoxY + 50);
+          }
+
+          // Token limit comparison badge
+          const tokY = topY + Math.round(stageH * 0.55);
+          ctx.font = `bold ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#FACC15';
+          ctx.fillText('384 TOKENS (5× CLIP)', x1 + 14, tokY);
+          const barW1 = col1W - 28;
+          ctx.fillStyle = 'rgba(255,255,255,0.10)';
+          ctx.fillRect(x1 + 14, tokY + 12, barW1, 16);
+          ctx.fillStyle = '#FACC15';
+          ctx.fillRect(x1 + 14, tokY + 12, barW1, 16);
+          ctx.fillStyle = 'rgba(255, 42, 133, 0.75)';
+          ctx.fillRect(x1 + 14, tokY + 38, barW1 * (77 / 384), 14);
+          ctx.font = `500 ${Math.round(W * 0.011)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#A1A1AA';
+          ctx.fillText('CLIP limit: 77 tok', x1 + 14 + barW1 * (77 / 384) + 8, tokY + 50);
+
+          // Vector output pill
+          const vecY = topY + Math.round(stageH * 0.80);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.fillRect(x1 + 14, vecY, col1W - 28, Math.round(stageH * 0.14));
+          ctx.strokeRect(x1 + 14, vecY, col1W - 28, Math.round(stageH * 0.14));
+          ctx.font = `bold ${Math.round(W * 0.0125)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#BAE6FD';
+          ctx.fillText('t ∈ ℝ⁷⁶⁸ (L2 norm)', x1 + 22, vecY + Math.round(stageH * 0.088));
+
+          // --- COLUMN 2: TINY INFONCE PROJECTION ADAPTER ---
+          ctx.fillStyle = '#0B0F1A';
+          ctx.fillRect(x2, topY, col2W, stageH);
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
+          ctx.lineWidth = 2.2;
+          ctx.strokeRect(x2, topY, col2W, stageH);
+
+          ctx.font = `bold ${Math.round(W * 0.0155)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#FACC15';
+          ctx.fillText('2. INFONCE MAP', x2 + 14, topY + 30);
+          ctx.font = `600 ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#E4E4E7';
+          ctx.fillText('2–12 MB .safetensors', x2 + 14, topY + 54);
+          ctx.fillStyle = '#A1A1AA';
+          ctx.fillText('Pure NumPy @ query', x2 + 14, topY + 74);
+
+          // Matrix W visualization grid (animated pulse cells)
+          const mX = x2 + 18;
+          const mY = topY + Math.round(stageH * 0.25);
+          const mW = col2W - 36;
+          const mH = Math.round(stageH * 0.42);
+          const mCols = 8, mRows = 8;
+          const cw = mW / mCols, ch = mH / mRows;
+          for (let r = 0; r < mRows; r++) {
+            for (let c = 0; c < mCols; c++) {
+              const v = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(time * 2.8 + r * 0.7 - c * 0.55));
+              ctx.fillStyle = (r + c) % 3 === 0
+                ? `rgba(0, 240, 255, ${v * 0.55})`
+                : ((r + c) % 3 === 1 ? `rgba(250, 204, 21, ${v * 0.55})` : `rgba(52, 211, 153, ${v * 0.55})`);
+              ctx.fillRect(mX + c * cw + 2, mY + r * ch + 2, cw - 4, ch - 4);
+            }
+          }
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(mX, mY, mW, mH);
+
+          ctx.font = `bold ${Math.round(W * 0.013)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('q = norm(W · t)', x2 + 18, mY + mH + 28);
+          ctx.font = `500 ${Math.round(W * 0.0115)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#34D399';
+          ctx.fillText('768 → 384..8192-d', x2 + 18, mY + mH + 50);
+          ctx.fillStyle = '#9CA3AF';
+          ctx.fillText('Ridge-init InfoNCE', x2 + 18, mY + mH + 70);
+
+          // --- COLUMN 3: UNTOUCHED DINO VECTOR DB ---
+          ctx.fillStyle = '#090D16';
+          ctx.fillRect(x3, topY, col3W, stageH);
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.80)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x3, topY, col3W, stageH);
+
+          ctx.font = `bold ${Math.round(W * 0.0155)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#34D399';
+          ctx.fillText('3. FROZEN DINO DB', x3 + 14, topY + 30);
+          ctx.font = `600 ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#A1A1AA';
+          ctx.fillText('FAISS / Qdrant / pgvector', x3 + 14, topY + 54);
+          ctx.fillStyle = '#6EE7B7';
+          ctx.fillText('ZERO RE-INDEXING REQUIRED', x3 + 14, topY + 74);
+
+          // 2D embedding manifold scatter showing frozen DINO image clusters + projected query hitting target!
+          const scX = x3 + 16;
+          const scY = topY + Math.round(stageH * 0.23);
+          const scW = col3W - 32;
+          const scH = Math.round(stageH * 0.54);
+          ctx.fillStyle = '#04060B';
+          ctx.fillRect(scX, scY, scW, scH);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.strokeRect(scX, scY, scW, scH);
+
+          const clusters = [
+            { cx: scX + scW * 0.26, cy: scY + scH * 0.30, col: '#00F0FF', lbl: 'Dogs' },
+            { cx: scX + scW * 0.74, cy: scY + scH * 0.34, col: '#FF2A85', lbl: 'Bikes' },
+            { cx: scX + scW * 0.52, cy: scY + scH * 0.74, col: '#FACC15', lbl: 'Night' }
+          ];
+
+          clusters.forEach((cl, ci) => {
+            const isHit = ci === activeQ.cluster;
+            ctx.beginPath();
+            ctx.arc(cl.cx, cl.cy, isHit ? 38 + Math.sin(time * 5) * 4 : 30, 0, Math.PI * 2);
+            ctx.strokeStyle = isHit ? '#34D399' : 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = isHit ? 2.2 : 1;
+            ctx.stroke();
+
+            for (let p = 0; p < 7; p++) {
+              const ang = (p / 7) * Math.PI * 2 + ci * 1.1;
+              const rad = 10 + (p % 3) * 8;
+              const px = cl.cx + Math.cos(ang) * rad;
+              const py = cl.cy + Math.sin(ang) * rad;
+              ctx.fillStyle = isHit ? '#34D399' : cl.col;
+              ctx.beginPath();
+              ctx.arc(px, py, isHit && p === 0 ? 5.5 : 3.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.font = `bold ${Math.round(W * 0.0115)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = isHit ? '#34D399' : '#9CA3AF';
+            ctx.textAlign = 'center';
+            ctx.fillText(cl.lbl, cl.cx, cl.cy + 48);
+          });
+          ctx.textAlign = 'left';
+
+          // Projected query star locking onto active cluster
+          const hitCl = clusters[activeQ.cluster];
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(scX + 12, scY + scH * 0.5);
+          ctx.lineTo(hitCl.cx, hitCl.cy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(hitCl.cx, hitCl.cy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Top-1 Match readout
+          const matchY = topY + Math.round(stageH * 0.81);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+          ctx.fillRect(x3 + 14, matchY, col3W - 28, Math.round(stageH * 0.14));
+          ctx.strokeRect(x3 + 14, matchY, col3W - 28, Math.round(stageH * 0.14));
+          ctx.font = `bold ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#6EE7B7';
+          ctx.fillText(`TOP-1: ${activeQ.top}`, x3 + 22, matchY + Math.round(stageH * 0.088));
+
+          // Animated connecting arrows between columns
+          const midY = topY + stageH * 0.5;
+          [
+            { sx: x1 + col1W + 4, ex: x2 - 4, col: '#00F0FF' },
+            { sx: x2 + col2W + 4, ex: x3 - 4, col: '#34D399' }
+          ].forEach((arr, ai) => {
+            ctx.strokeStyle = arr.col;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(arr.sx, midY);
+            ctx.lineTo(arr.ex, midY);
+            ctx.stroke();
+
+            const p = (time * 1.15 + ai * 0.45) % 1;
+            const px = arr.sx + (arr.ex - arr.sx) * p;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(px, midY, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = arr.col;
+            ctx.beginPath();
+            ctx.moveTo(arr.ex, midY);
+            ctx.lineTo(arr.ex - 10, midY - 6);
+            ctx.lineTo(arr.ex - 10, midY + 6);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          // Bottom summary strip
+          const footY = H - Math.round(H * 0.155);
+          const footH = Math.round(H * 0.105);
+          ctx.fillStyle = '#0B101D';
+          ctx.fillRect(30, footY, W - 60, footH);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(30, footY, W - 60, footH);
+          ctx.font = `bold ${Math.round(W * 0.0135)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('RAW_COSINE (ZERO DB CHANGES): 64.0% R@1 · 89.8% R@5 · 95.0% R@10 on DINOv3-L/16', 46, footY + Math.round(footH * 0.42), hdrMaxW);
+          ctx.font = `500 ${Math.round(W * 0.0125)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#9CA3AF';
+          ctx.fillText('56 pre-fitted Hub adapters across all 7 DINOv2 & DINOv3 backbones + fit_adapter() custom tuning.', 46, footY + Math.round(footH * 0.78), hdrMaxW);
+        } else {
+          // --- MODE 2: 7-BACKBONE FLICKR30K 1K BENCHMARK CHART ---
+          ctx.fillText('FLICKR30K 1K TEST (TEXT → IMAGE) // ALL 7 DINOv2 & DINOv3 BACKBONES', 46, 30 + Math.round(hdrH * 0.45), hdrMaxW);
+          ctx.font = `600 ${Math.round(W * 0.014)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = '#34D399';
+          ctx.fillText('Trained on 69,504 image–caption pairs · Frozen DINO embeddings · R@1 / R@5 / R@10', 46, 30 + Math.round(hdrH * 0.82), hdrMaxW);
+
+          const rows = [
+            { name: 'DINOv3 ViT-7B/16', sub: '768→8192', r1: 66.2, r5: 91.1, r10: 95.5, hi: true },
+            { name: 'DINOv3 ViT-L/16',  sub: '768→2048', r1: 65.8, r5: 90.3, r10: 95.2, hi: true },
+            { name: 'DINOv3-L (raw_cos)', sub: '0 DB edit', r1: 64.0, r5: 89.8, r10: 95.0, hi: false },
+            { name: 'DINOv3 ViT-H+/16', sub: '768→2560', r1: 62.8, r5: 88.5, r10: 95.0, hi: false },
+            { name: 'DINOv2 ViT-L/14',  sub: '768→2048', r1: 62.7, r5: 88.6, r10: 95.3, hi: false },
+            { name: 'DINOv2 ViT-g/14',  sub: '768→3072', r1: 62.5, r5: 88.9, r10: 94.5, hi: false },
+            { name: 'DINOv2 ViT-B/14',  sub: '768→1536', r1: 60.5, r5: 87.4, r10: 93.2, hi: false },
+            { name: 'DINOv2 ViT-S/14',  sub: '768→768',  r1: 52.5, r5: 81.7, r10: 91.1, hi: false }
+          ];
+
+          const leftX = 42;
+          const lblW = Math.round(W * 0.245);
+          const barStartX = leftX + lblW;
+          const valW = Math.round(W * 0.165);
+          const barAreaW = W - barStartX - valW - 38;
+          const startY = 30 + hdrH + Math.round(H * 0.055);
+          const availH = H - startY - Math.round(H * 0.145);
+          const rowH = Math.floor(availH / rows.length);
+
+          // Vertical gridlines (0%, 25%, 50%, 75%, 100%)
+          [0, 25, 50, 75, 100].forEach(pct => {
+            const gx = barStartX + (pct / 100) * barAreaW;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(gx, startY - 14);
+            ctx.lineTo(gx, startY + rows.length * rowH - 6);
+            ctx.stroke();
+            ctx.font = `600 ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = '#9CA3AF';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${pct}%`, gx, startY - 20);
+          });
+          ctx.textAlign = 'left';
+
+          rows.forEach((row, idx) => {
+            const ry = startY + idx * rowH;
+            const barH = Math.max(8, Math.floor((rowH - 18) / 3));
+
+            ctx.font = `bold ${Math.round(W * 0.0135)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = row.hi ? '#FFFFFF' : '#D4D4D8';
+            ctx.fillText(row.name, leftX, ry + Math.round(rowH * 0.36));
+            ctx.font = `500 ${Math.round(W * 0.011)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = row.name.includes('raw_cos') ? '#FACC15' : '#9CA3AF';
+            ctx.fillText(row.sub, leftX, ry + Math.round(rowH * 0.68));
+
+            // R@10 (emerald), R@5 (amber), R@1 (cyan) stacked sleek bars
+            const metrics = [
+              { v: row.r1,  col: '#00F0FF', y: ry + 4 },
+              { v: row.r5,  col: '#FACC15', y: ry + 4 + barH + 2 },
+              { v: row.r10, col: '#34D399', y: ry + 4 + (barH + 2) * 2 }
+            ];
+            metrics.forEach(m => {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+              ctx.fillRect(barStartX, m.y, barAreaW, barH);
+              ctx.fillStyle = m.col;
+              ctx.fillRect(barStartX, m.y, barAreaW * (m.v / 100), barH);
+            });
+
+            ctx.font = `bold ${Math.round(W * 0.012)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = '#00F0FF';
+            ctx.fillText(`${row.r1.toFixed(1)}`, barStartX + barAreaW + 10, ry + Math.round(rowH * 0.34));
+            ctx.fillStyle = '#FACC15';
+            ctx.fillText(`/ ${row.r5.toFixed(1)}`, barStartX + barAreaW + 52, ry + Math.round(rowH * 0.34));
+            ctx.fillStyle = '#34D399';
+            ctx.fillText(`R@10: ${row.r10.toFixed(1)}%`, barStartX + barAreaW + 10, ry + Math.round(rowH * 0.68));
+          });
+
+          // Bottom legend + right-aligned takeaway (bounded inside frame)
+          const ly = H - Math.round(H * 0.062);
+          ctx.font = `bold ${Math.round(W * 0.0125)}px "JetBrains Mono", monospace`;
+          const legItems = [
+            { col: '#00F0FF', lbl: 'R@1 (Top-1)' },
+            { col: '#FACC15', lbl: 'R@5 (Top-5)' },
+            { col: '#34D399', lbl: 'R@10 (Top-10)' }
+          ];
+          legItems.forEach((it, i) => {
+            const lx = leftX + i * Math.round(W * 0.145);
+            ctx.fillStyle = it.col;
+            ctx.fillRect(lx, ly - 11, 11, 11);
+            ctx.fillStyle = '#E4E4E7';
+            ctx.fillText(it.lbl, lx + 16, ly);
+          });
+          const noteRightX = W - 36;
+          const noteMaxW = noteRightX - (leftX + Math.round(W * 0.45));
+          ctx.fillStyle = '#A1A1AA';
+          ctx.font = `500 ${Math.round(W * 0.0115)}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'right';
+          ctx.fillText('Linear W matches 2-layer MLP on most backbones', noteRightX, ly, noteMaxW);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // --- VISUAL E: DINO-TEXT-SEARCH — INTERACTIVE CROSS-MODAL PIPELINE & BENCHMARK SHARD ---
+      function buildVisualDinoText() {
+        clearTopicScene();
+        const group = new THREE.Group();
+        topicRoot.add(group);
+
+        const c2d = document.createElement('canvas');
+        c2d.width = 1024;
+        c2d.height = 1024;
+        const ctx = c2d.getContext('2d');
+        const tex = new THREE.CanvasTexture(c2d);
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+
+        const screenPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(7.2, 7.2),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+        );
+        group.add(screenPlane);
+
+        let lastDraw = 0;
+        drawDinoText2DDiagram(ctx, 1024, 1024, visualState.dinoMode, 0);
+        tex.needsUpdate = true;
+
+        activeTopicUpdater = (dt, time) => {
+          if (time - lastDraw > 0.06) {
+            lastDraw = time;
+            drawDinoText2DDiagram(ctx, 1024, 1024, visualState.dinoMode, time);
+            tex.needsUpdate = true;
+          }
+        };
+      }
+
       const CHAPTER_VISUALS = {
         'mblt-1': buildVisualMbltSkip,
         'mblt-2': buildVisualMbltRaggedKV,
         'mblt-3': buildVisualMbltTokenGen,
         'paper1': buildVisualPruning,
+        'dinotext': buildVisualDinoText,
         'paper2': buildVisualShortcuts
       };
 
@@ -3646,7 +4124,7 @@
             </div>
           `;
           renderExpandedGsmStream(true);
-        } else if (ch.id === 'mblt-2' || ch.id === 'paper1' || ch.id === 'paper2') {
+        } else if (ch.id === 'mblt-2' || ch.id === 'paper1' || ch.id === 'dinotext' || ch.id === 'paper2') {
           vModalBody.innerHTML = `
             <div class="w-full flex justify-center items-center">
               <canvas id="expanded-2d-canvas" width="1200" height="760" class="max-h-[65vh] w-auto max-w-full border border-white/15 bg-black"></canvas>
@@ -3657,6 +4135,7 @@
           expanded2DMode = ch.id;
           if (ch.id === 'mblt-2') drawRaggedKV2DDiagram(expanded2DCtx, 1200, 760, visualState.kvMode, performance.now() * 0.001);
           else if (ch.id === 'paper1') drawPruning2DGraph(expanded2DCtx, 1200, 760, visualState.p1Mode, performance.now() * 0.001);
+          else if (ch.id === 'dinotext') drawDinoText2DDiagram(expanded2DCtx, 1200, 760, visualState.dinoMode, performance.now() * 0.001);
           else drawShortcuts2DSchematic(expanded2DCtx, 1200, 760, visualState.p2Mode, performance.now() * 0.001);
         }
 
@@ -3821,7 +4300,7 @@
         // 1. Update active live visual & render to topicRT (or fullscreen if 3D expanded)
         if (curHasShard) {
           const chId = CHAPTERS[currentChapter].id;
-          const isFlat2DShard = (chId === 'mblt-2' || chId === 'mblt-3' || chId === 'paper1' || chId === 'paper2');
+          const isFlat2DShard = (chId === 'mblt-2' || chId === 'mblt-3' || chId === 'paper1' || chId === 'dinotext' || chId === 'paper2');
           orbitYaw += (targetOrbitYaw - orbitYaw) * Math.min(1, dt * 8);
           orbitPitch += (targetOrbitPitch - orbitPitch) * Math.min(1, dt * 8);
           if (isFlat2DShard) {
@@ -3836,6 +4315,7 @@
           if (expanded2DMode && expanded2DCtx) {
             if (expanded2DMode === 'mblt-2') drawRaggedKV2DDiagram(expanded2DCtx, 1200, 760, visualState.kvMode, elapsed);
             else if (expanded2DMode === 'paper1') drawPruning2DGraph(expanded2DCtx, 1200, 760, visualState.p1Mode, elapsed);
+            else if (expanded2DMode === 'dinotext') drawDinoText2DDiagram(expanded2DCtx, 1200, 760, visualState.dinoMode, elapsed);
             else if (expanded2DMode === 'paper2') drawShortcuts2DSchematic(expanded2DCtx, 1200, 760, visualState.p2Mode, elapsed);
           }
 
